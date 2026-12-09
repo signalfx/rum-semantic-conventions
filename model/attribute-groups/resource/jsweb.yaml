@@ -1,0 +1,47 @@
+file_format: definition/2
+
+# Jsweb resource attribute groups.
+attribute_groups:
+  - id: attributes.splunk.rum.web.resource.common
+    visibility: public
+    brief: Resource attributes created by the Splunk RUM Web SDK.
+    note: >-
+      Conditional attributes may be omitted when the corresponding browser
+      identifier, build metadata, or Session Recorder configuration is
+      unavailable.
+    stability: development
+    attributes:
+      - ref: app
+        requirement_level: required
+      - ref: splunk.rumVersion
+        requirement_level: required
+      - ref: telemetry.sdk.language
+        requirement_level: required
+      - ref: telemetry.sdk.name
+        requirement_level: required
+      - ref: telemetry.sdk.version
+        requirement_level: required
+      - ref: splunk.scriptInstance
+        requirement_level: required
+      - ref: splunk.sessionReplay
+        requirement_level:
+          conditionally_required: When the Session Recorder initializes.
+        examples: [splunk]
+        note: >-
+          The Session Recorder sets this Resource attribute to `splunk` when
+          recording initializes.
+      - ref: splunk.rumVersionFullSessionRecorder
+        requirement_level:
+          conditionally_required: When a full-version-tag build provides a Session Recorder commit hash.
+      - ref: browser.instance.id
+        requirement_level:
+          conditionally_required: When the BrowserInstanceService has an ID.
+      - ref: Synthetics-RunId
+        requirement_level:
+          conditionally_required: When the page exposes a Synthetics run ID.
+      - ref: Synthetics-TestId
+        requirement_level:
+          conditionally_required: When the page exposes a Synthetics test ID.
+      - ref: splunk.rumVersionFull
+        requirement_level:
+          conditionally_required: When a full-version-tag build provides a commit hash.

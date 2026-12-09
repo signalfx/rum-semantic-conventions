@@ -1,0 +1,16 @@
+file_format: definition/2
+
+# Flutter span attribute groups.
+attribute_groups:
+  - id: attributes.splunk.rum.flutter.span.common
+    visibility: public
+    brief: Attributes added to every span emitted through the Flutter bridge.
+    note: >-
+      The framework version uses the Flutter toolchain value or `unknown` as
+      fallback. The Splunk Flutter package version is always populated.
+    stability: development
+    attributes:
+      - ref: splunk.app.framework.flutter.version
+        requirement_level: required
+      - ref: rum.sdk.flutter.version
+        requirement_level: required

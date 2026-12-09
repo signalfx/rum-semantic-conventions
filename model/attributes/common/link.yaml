@@ -1,0 +1,12 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the link namespace.
+attributes:
+  - key: link.spanId
+    type: string
+    stability: development
+    brief: Span ID of a remote span context linked to this span.
+  - key: link.traceId
+    type: string
+    stability: development
+    brief: Trace ID of a remote span context linked to this span.

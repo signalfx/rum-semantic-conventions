@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the target namespace.
+attributes:
+  - key: target.type
+    type: string
+    stability: development
+    brief: Element or view identifier associated with a captured interaction.

@@ -1,0 +1,16 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the splunk namespace.
+attributes:
+  - key: splunk.rum.is_latest_tag
+    type: boolean
+    stability: development
+    brief: Indicates that the agent was loaded from the latest distribution tag.
+  - key: splunk.rumVersionFull
+    type: string
+    stability: development
+    brief: Build commit hash for full-version-tag builds.
+  - key: splunk.rumVersionFullSessionRecorder
+    type: string
+    stability: development
+    brief: Session Recorder build commit hash for full-version-tag builds.

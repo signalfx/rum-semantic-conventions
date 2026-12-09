@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the navigation namespace.
+attributes:
+  - key: navigation.name
+    type: string
+    stability: development
+    brief: Screen name provided to a navigation event.

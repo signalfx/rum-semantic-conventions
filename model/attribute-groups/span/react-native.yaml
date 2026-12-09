@@ -1,0 +1,17 @@
+file_format: definition/2
+
+# React Native span attribute groups.
+attribute_groups:
+  - id: attributes.splunk.rum.react_native.span.common
+    visibility: public
+    brief: Attributes added to every span emitted through the React Native bridge.
+    note: >-
+      splunk.app.framework.rn.version falls back to `unknown` when the runtime
+      version is unavailable. rum.sdk.rn.version uses the hardcoded package
+      version.
+    stability: development
+    attributes:
+      - ref: splunk.app.framework.rn.version
+        requirement_level: required
+      - ref: rum.sdk.rn.version
+        requirement_level: required

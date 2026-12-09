@@ -1,0 +1,13 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the app namespace.
+attributes:
+  - key: app
+    type: string
+    stability: development
+    brief: Configured application name associated with the RUM telemetry Resource.
+    note: Identifies the instrumented application and serves the role OpenTelemetry recommends for the `service.name` Resource attribute; the agents record it as `app`.
+  - key: app.version
+    type: string
+    stability: development
+    brief: Configured application version attached to RUM telemetry.

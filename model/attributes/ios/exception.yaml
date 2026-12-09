@@ -1,0 +1,12 @@
+file_format: definition/2
+
+# Ios Splunk RUM attributes in the exception namespace.
+attributes:
+  - key: exception.images
+    type: string
+    stability: development
+    brief: JSON-serialized binary image information associated with an error or crash.
+  - key: exception.threads
+    type: string
+    stability: development
+    brief: JSON-serialized thread information associated with an error or crash.

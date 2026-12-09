@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Flutter Splunk RUM attributes in the rum namespace.
+attributes:
+  - key: rum.sdk.flutter.version
+    type: string
+    stability: development
+    brief: Splunk Flutter package version attached to native spans.

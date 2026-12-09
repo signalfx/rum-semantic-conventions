@@ -1,0 +1,429 @@
+file_format: definition/2
+
+spans:
+
+  # iOS spans, including spans translated from agent LogRecords.
+  - type: splunk.rum.ios.app.start
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Application startup timing recorded by the iOS agent.
+    name:
+      note: The span is named `AppStart`.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: component
+        requirement_level: required
+        examples: [appstart]
+      - ref: start.type
+        requirement_level: required
+        examples: [cold, warm, hot]
+        note: The instrumentation classifies starts as `cold`, `warm`, or `hot`.
+    note: >-
+      The instrumentation sets `screen.name` to `unknown` on this span. It may
+      also contain timestamped span events for application startup
+      milestones. Weaver v2 does not provide a structured field for those
+      span events.
+
+  - type: splunk.rum.ios.agent.initialize
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Initialization work performed by the Splunk RUM iOS agent.
+    note: The instrumentation sets `screen.name` to `unknown` on this span.
+    name:
+      note: The span is named `SplunkRum.initialize` and is a child of `AppStart`.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: component
+        requirement_level: required
+        examples: [appstart]
+      - ref: config_settings
+        requirement_level:
+          conditionally_required: When formatted initialization settings are available.
+
+  - type: splunk.rum.ios.app.lifecycle
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Application lifecycle state transition.
+    name:
+      note: The span is named `device.app.lifecycle`.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: component
+        requirement_level: required
+        examples: [app-lifecycle]
+      - ref: ios.app.state
+        requirement_level: required
+
+  - type: splunk.rum.ios.navigation
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Screen display, presentation transition, or explicit screen-name tracking.
+    name:
+      note: >-
+        The instrumentation uses `ShowVC` and `PresentationTransition` for
+        controller navigation, and `app.ui.navigation` for explicit or
+        automatically detected screen-name changes.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: component
+        requirement_level: required
+        examples: [ui]
+      - ref: navigation.name
+        requirement_level:
+          conditionally_required: For explicit or automatically detected screen-name changes.
+      - ref: screen.name
+        requirement_level: required
+      - ref: last.screen.name
+        requirement_level:
+          conditionally_required: When a previous screen name is known.
+
+  - type: splunk.rum.ios.http.client
+    kind: client
+    stability: development
+    requirement_level: recommended
+    brief: HTTP request made through URLSession.
+    name:
+      note: The instrumentation names the span `HTTP {METHOD}`.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: component
+        requirement_level: required
+        examples: [http]
+      - ref: http.request.method
+        requirement_level: required
+        note: Uses `_OTHER` when URLRequest has no HTTP method.
+      - ref: url.full
+        requirement_level: required
+      - ref: url.path
+        requirement_level: required
+      - ref: url.query
+        requirement_level: required
+        note: Set to an empty string when the URL has no query.
+      - ref: url.scheme
+        requirement_level: required
+      - ref: server.address
+        requirement_level:
+          conditionally_required: When the request URL has a host.
+      - ref: network.peer.port
+        requirement_level: required
+        note: Uses an explicit URL port or the default port for the HTTP/HTTPS scheme.
+      - ref: http.request.body.size
+        requirement_level: required
+      - ref: http.response.status_code
+        requirement_level:
+          conditionally_required: When the task receives an HTTP response.
+      - ref: http.response.body.size
+        requirement_level:
+          conditionally_required: When the task receives an HTTP response.
+        note: Uses URLResponse.expectedContentLength, including -1 when the length is unknown.
+      - ref: network.peer.address
+        requirement_level:
+          conditionally_required: When the request URL provides a host.
+        note: Preloaded from the URL host and replaced by a discovered response IP when available.
+      - ref: network.protocol.name
+        requirement_level: required
+      - ref: network.protocol.version
+        requirement_level:
+          conditionally_required: When response indicators establish the HTTP protocol version.
+      - ref: error
+        requirement_level:
+          conditionally_required: When a task or instrumentation error occurs.
+        note: Network errors set this legacy marker to Boolean true.
+      - ref: error.message
+        requirement_level:
+          conditionally_required: When a task or instrumentation error occurs.
+      - ref: error.type
+        requirement_level:
+          conditionally_required: When a task or instrumentation error occurs.
+      - ref: http.request.header
+        requirement_level: opt_in
+        note: Added for each captured request header configured for collection.
+      - ref: http.response.header
+        requirement_level: opt_in
+        note: Added for each captured response header configured for collection.
+      - ref: link.traceId
+        requirement_level:
+          conditionally_required: When a valid traceparent is found in a Server-Timing response header.
+      - ref: link.spanId
+        requirement_level:
+          conditionally_required: When a valid traceparent is found in a Server-Timing response header.
+
+  - type: splunk.rum.ios.network.change
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Network connectivity state change.
+    name:
+      note: The span is named `network.change`.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: network.status
+        requirement_level: required
+        examples: [available, lost]
+        note: Set to `available` when connected and `lost` when disconnected.
+      - ref: network.connection.type
+        requirement_level: required
+      - ref: network.connection.subtype
+        requirement_level:
+          conditionally_required: When CoreTelephony is available and a radio subtype is reported.
+
+  - type: splunk.rum.ios.render
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Aggregated slow-render or frozen-render detections.
+    name:
+      note: The span is named `slowRenders` or `frozenRenders`.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: component
+        requirement_level: required
+        examples: [ui]
+      - ref: count
+        requirement_level: required
+
+  - type: splunk.rum.ios.workflow
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Application-defined workflow tracked with the RUM agent.
+    name:
+      note: The span name and `workflow.name` value are set to the application-provided workflow name.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: workflow.name
+        requirement_level: required
+      - ref: component
+        requirement_level: required
+        examples: [custom-workflow]
+
+  - type: splunk.rum.ios.user.action
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: User action converted from an instrumentation LogRecord to a span.
+    name:
+      note: The translated span is named `action`.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: event.domain
+        requirement_level: required
+        examples: [mrum]
+      - ref: component
+        requirement_level: required
+        examples: [ui]
+      - ref: action.name
+        requirement_level: required
+      - ref: target_xpath
+        requirement_level:
+          conditionally_required: When the interaction target can be identified by XPath.
+      - ref: target.type
+        requirement_level:
+          conditionally_required: When an element identifier is available.
+      - ref: event.name
+        requirement_level: required
+
+  - type: splunk.rum.ios.user.frustration
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: User frustration signal converted from an instrumentation LogRecord to a span.
+    name:
+      note: The translated span is named `frustration`.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: event.domain
+        requirement_level: required
+        examples: [mrum]
+      - ref: component
+        requirement_level: required
+        examples: [user-interaction]
+      - ref: frustration_type
+        requirement_level: required
+        examples: [rage]
+      - ref: interaction_type
+        requirement_level: required
+        examples: [tap]
+      - ref: target_xpath
+        requirement_level:
+          conditionally_required: When the frustration target can be identified by XPath.
+      - ref: event.name
+        requirement_level: required
+
+  - type: splunk.rum.ios.session.start
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Session start LogRecord translated to a span.
+    name:
+      note: The translated span is named `session.start`.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: event.domain
+        requirement_level: required
+        examples: [mrum]
+      - ref: component
+        requirement_level: required
+        examples: [agent]
+      - ref: event.name
+        requirement_level: required
+      - ref: session.previous_id
+        requirement_level:
+          conditionally_required: When the new session follows a previous session.
+
+  - type: splunk.rum.ios.session_replay.refresh
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Session Replay recording-state LogRecord translated to a span.
+    name:
+      note: The translated span is named `splunk.sessionReplay.isRecording`.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: event.domain
+        requirement_level: required
+        examples: [mrum]
+      - ref: component
+        requirement_level: required
+        examples: [session.replay]
+      - ref: event.name
+        requirement_level: required
+      - ref: splunk.sessionReplay
+        requirement_level: required
+        examples: [splunk]
+        note: The event sets this value to `splunk` when Session Replay is recording.
+
+  - type: splunk.rum.ios.custom_tracking.event
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Application-defined custom event converted from a LogRecord to a span.
+    name:
+      note: The span name is the application-provided event name.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: event.domain
+        requirement_level: required
+        examples: [data]
+      - ref: component
+        requirement_level: required
+        examples: [custom-event]
+      - ref: event.name
+        requirement_level: required
+
+  - type: splunk.rum.ios.custom_tracking.error
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Application-defined error converted from a LogRecord to a span.
+    name:
+      note: The span name is `error` or the supplied exception type for the explicit error API.
+    note: >-
+      The custom-tracking error path currently encodes the legacy `error`
+      marker as the string `true`; network and crash spans encode the same key
+      as Boolean true. This source-level type difference is tracked here and
+      is not enforced by Weaver.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: event.domain
+        requirement_level: required
+        examples: [data]
+      - ref: component
+        requirement_level: required
+        examples: [error]
+      - ref: event.name
+        requirement_level: required
+      - ref: error
+        requirement_level: required
+      - ref: exception.type
+        requirement_level: required
+      - ref: exception.message
+        requirement_level: required
+      - ref: exception.stacktrace
+        requirement_level:
+          conditionally_required: When a stack trace is available.
+      - ref: exception.threads
+        requirement_level:
+          conditionally_required: When diagnostic thread data is available.
+      - ref: exception.images
+        requirement_level:
+          conditionally_required: When diagnostic image data is available.
+      - ref: crash.processPath
+        requirement_level:
+          conditionally_required: When process path diagnostics are available.
+      - ref: code
+        requirement_level:
+          conditionally_required: For NSError values with a numeric code.
+      - ref: domain
+        requirement_level:
+          conditionally_required: For NSError values with a domain.
+
+  - type: splunk.rum.ios.crash
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Crash report span emitted when the agent processes a pending crash report.
+    name:
+      note: >-
+        The default span name is `SplunkCrashReport`; the crash signal or
+        exception name may replace it when present.
+    note: This span is emitted on iOS, tvOS, and Mac Catalyst when crash reporting is available; visionOS is excluded.
+    attributes:
+      - ref_group: attributes.splunk.rum.ios.span.common
+      - ref: component
+        requirement_level: required
+        examples: [crash]
+      - ref: error
+        requirement_level: required
+      - ref: crash.timestamp
+        requirement_level:
+          conditionally_required: When the crash report contains system timestamp data.
+      - ref: crash.observedTimestamp
+        requirement_level:
+          conditionally_required: When the crash report contains system timestamp data.
+      - ref: crash.isNative
+        requirement_level:
+          conditionally_required: When process information is available.
+      - ref: signalName
+        requirement_level:
+          conditionally_required: When the crash report contains signal information.
+      - ref: crash.address
+        requirement_level:
+          conditionally_required: When the crash report contains signal information.
+      - ref: exception.type
+        requirement_level:
+          conditionally_required: When the crash report contains exception information.
+      - ref: exception.message
+        requirement_level:
+          conditionally_required: When the crash report contains exception information.
+      - ref: exception.threads
+        requirement_level: required
+      - ref: exception.images
+        requirement_level: required
+      - ref: crash.processPath
+        requirement_level:
+          conditionally_required: When process information is available.
+      - ref: crash.batteryLevel
+        requirement_level:
+          conditionally_required: When archived battery level data is available.
+      - ref: crash.freeMemory
+        requirement_level:
+          conditionally_required: When archived free memory data is available.
+      - ref: crash.freeDiskSpace
+        requirement_level:
+          conditionally_required: When archived free disk space data is available.
+      - ref: crash.app.build_id
+        requirement_level:
+          conditionally_required: When an application build identifier was archived.
+      - ref: screen.name
+        requirement_level:
+          conditionally_required: When a screen name was archived before the crash.
+      - ref: session.id
+        requirement_level:
+          conditionally_required: When a session identifier was archived before the crash.
+      - ref: ios.app.state
+        requirement_level: required

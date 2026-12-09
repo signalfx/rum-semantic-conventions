@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the last namespace.
+attributes:
+  - key: last.screen.name
+    type: string
+    stability: development
+    brief: Previous screen name attached to navigation and startup telemetry when known.

@@ -1,0 +1,86 @@
+file_format: definition/2
+
+# Flutter-specific custom spans. Native automatic spans are modeled in the
+# Android and iOS span files; the Flutter span group applies to all of them.
+spans:
+  - type: splunk.rum.flutter.custom_tracking.event
+    kind: internal
+    stability: development
+    requirement_level: opt_in
+    brief: Application-defined custom event forwarded by the Flutter bridge.
+    name:
+      note: The span name is the application-provided event name.
+    note: The bridge delegates span creation to the native custom-tracking API.
+    attributes:
+      - ref_group: attributes.splunk.rum.mobile.span.common
+      - ref_group: attributes.splunk.rum.flutter.span.common
+      - ref: component
+        requirement_level: required
+        examples: [custom-event]
+
+  - type: splunk.rum.flutter.workflow
+    kind: internal
+    stability: development
+    requirement_level: opt_in
+    brief: Application-defined workflow tracked through Flutter.
+    name:
+      note: The span name and workflow.name use the application-provided workflow name.
+    note: >-
+      The bridge records start and end times when WorkflowHandle.end() ends the
+      span. Both values are Unix epoch milliseconds.
+    attributes:
+      - ref_group: attributes.splunk.rum.mobile.span.common
+      - ref_group: attributes.splunk.rum.flutter.span.common
+      - ref: component
+        requirement_level: required
+        examples: [custom-workflow]
+      - ref: workflow.name
+        requirement_level: required
+      - ref: workflow.start.time
+        requirement_level: required
+      - ref: workflow.end.time
+        requirement_level: required
+
+  - type: splunk.rum.flutter.custom_tracking.error
+    kind: internal
+    stability: development
+    requirement_level: opt_in
+    brief: Application-reported Flutter error converted to a native span.
+    name:
+      note: The span name is the Flutter error's runtime type.
+    note: >-
+      The bridge maps handled=false to exception.escaped=true. Android emits a
+      Boolean value; the pinned iOS bridge path is inventoried as a string
+      value. The native legacy error marker is also string-valued on iOS and
+      Android paths that use trackError.
+    attributes:
+      - ref_group: attributes.splunk.rum.mobile.span.common
+      - ref_group: attributes.splunk.rum.flutter.span.common
+      - ref: component
+        requirement_level: required
+        examples: [error]
+      - ref: error
+        requirement_level: required
+      - ref: exception.type
+        requirement_level: required
+      - ref: exception.message
+        requirement_level: required
+      - ref: exception.stacktrace
+        requirement_level: required
+      - ref: exception.escaped
+        requirement_level: required
+      - ref: error.source
+        requirement_level: required
+        examples: [custom, source, console, network]
+      - ref: splunk.rum.platform
+        requirement_level: required
+        examples: [flutter]
+      - ref: service.application_id
+        requirement_level:
+          conditionally_required: On Android hosts when package metadata is available.
+      - ref: service.version_code
+        requirement_level:
+          conditionally_required: On Android hosts when package metadata is available.
+      - ref: splunk.build_id
+        requirement_level:
+          conditionally_required: On Android hosts when mapping-file metadata contains a build identifier.

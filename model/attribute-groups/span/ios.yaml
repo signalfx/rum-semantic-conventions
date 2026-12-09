@@ -1,0 +1,24 @@
+file_format: definition/2
+
+# Ios span attribute groups.
+attribute_groups:
+  - id: attributes.splunk.rum.ios.span.common
+    visibility: public
+    brief: Span attributes added across Splunk RUM iOS spans.
+    note: >-
+      The session and user attributes are conditional on a session being
+      available and tracking being allowed. screen.name is always set; the
+      runtime uses `unknown` when no current screen name is available, and
+      navigation spans may provide a resolved screen name directly.
+    stability: development
+    attributes:
+      - ref: session.id
+        requirement_level:
+          conditionally_required: When a session identifier is available.
+      - ref: app.installation.id
+        requirement_level: required
+      - ref: user.anonymous_id
+        requirement_level:
+          conditionally_required: When tracking is allowed and an anonymous identifier is available.
+      - ref: screen.name
+        requirement_level: required

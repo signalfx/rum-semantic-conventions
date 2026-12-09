@@ -1,0 +1,24 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the error namespace.
+attributes:
+  - key: error
+    type: boolean
+    stability: development
+    brief: "Legacy boolean error marker."
+  - key: error.object
+    type: string
+    stability: development
+    brief: "Error class or object category."
+  - key: error.source_map_ids
+    type: string
+    stability: development
+    brief: "JSON serialization of source-map IDs derived from an error stack."
+  - key: error.span_id
+    type: string
+    stability: development
+    brief: "Span ID of the error associated with an error-click signal."
+  - key: error.stack
+    type: string
+    stability: development
+    brief: "Truncated useful JavaScript error stack."

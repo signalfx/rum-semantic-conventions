@@ -1,0 +1,104 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the inp namespace.
+attributes:
+  - key: inp
+    type: double
+    stability: development
+    brief: "Web Vital metric value."
+  - key: inp.input_delay
+    type: double
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."
+  - key: inp.interaction_target
+    type: string
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."
+  - key: inp.interaction_time
+    type: double
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."
+  - key: inp.interaction_type
+    type: string
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."
+  - key: inp.load_state
+    type: string
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."
+  - key: inp.longest_script.duration
+    type: double
+    stability: development
+    brief: "INP longest-script attribution attribute."
+  - key: inp.longest_script.execution_start
+    type: double
+    stability: development
+    brief: "INP longest-script attribution attribute."
+  - key: inp.longest_script.invoker
+    type: string
+    stability: development
+    brief: "INP longest-script attribution attribute."
+  - key: inp.longest_script.invoker_type
+    type: string
+    stability: development
+    brief: "INP longest-script attribution attribute."
+  - key: inp.longest_script.pause_duration
+    type: double
+    stability: development
+    brief: "INP longest-script attribution attribute."
+  - key: inp.longest_script.source_char_position
+    type: double
+    stability: development
+    brief: "INP longest-script attribution attribute."
+  - key: inp.longest_script.source_function_name
+    type: string
+    stability: development
+    brief: "INP longest-script attribution attribute."
+  - key: inp.longest_script.source_url
+    type: string
+    stability: development
+    brief: "INP longest-script attribution attribute."
+  - key: inp.longest_script.start_time
+    type: double
+    stability: development
+    brief: "INP longest-script attribution attribute."
+  - key: inp.longest_script.window_attribution
+    type: string
+    stability: development
+    brief: "INP longest-script attribution attribute."
+  - key: inp.longest_script_intersecting_duration
+    type: double
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."
+  - key: inp.longest_script_subpart
+    type: string
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."
+  - key: inp.next_paint_time
+    type: double
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."
+  - key: inp.presentation_delay
+    type: double
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."
+  - key: inp.processing_duration
+    type: double
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."
+  - key: inp.total_paint_duration
+    type: double
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."
+  - key: inp.total_script_duration
+    type: double
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."
+  - key: inp.total_style_and_layout_duration
+    type: double
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."
+  - key: inp.total_unattributed_duration
+    type: double
+    stability: development
+    brief: "Interaction to Next Paint attribution attribute."

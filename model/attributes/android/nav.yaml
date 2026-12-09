@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Android Splunk RUM attributes in the nav namespace.
+attributes:
+  - key: nav.graph
+    type: string
+    stability: development
+    brief: Parent Compose navigation graph route when available.

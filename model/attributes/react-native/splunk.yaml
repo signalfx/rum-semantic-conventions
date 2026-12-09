@@ -1,0 +1,9 @@
+file_format: definition/2
+
+# React Native Splunk RUM attributes in the splunk namespace.
+attributes:
+  - key: splunk.app.framework.rn.version
+    type: string
+    stability: development
+    brief: React Native framework version attached to native spans.
+    note: Falls back to `unknown` when the React Native runtime version is unavailable.

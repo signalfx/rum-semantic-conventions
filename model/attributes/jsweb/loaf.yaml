@@ -1,0 +1,53 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the loaf namespace.
+attributes:
+  - key: loaf.blocking_duration
+    type: double
+    stability: development
+    brief: "Long Animation Frame entry attribute."
+  - key: loaf.duration
+    type: double
+    stability: development
+    brief: "Long Animation Frame entry attribute."
+  - key: loaf.entry_start_time
+    type: double
+    stability: development
+    brief: "Long Animation Frame entry attribute."
+  - key: loaf.entry_type
+    type: string
+    stability: development
+    brief: "Long Animation Frame entry attribute."
+  - key: loaf.first_ui_event_timestamp
+    type: double
+    stability: development
+    brief: "Long Animation Frame entry attribute."
+  - key: loaf.name
+    type: string
+    stability: development
+    brief: "Long Animation Frame entry attribute."
+  - key: loaf.paint_time
+    type: double
+    stability: development
+    brief: "Long Animation Frame entry attribute."
+  - key: loaf.presentation_time
+    type: double
+    stability: development
+    brief: "Long Animation Frame entry attribute."
+  - key: loaf.render_start
+    type: double
+    stability: development
+    brief: "Long Animation Frame entry attribute."
+  - key: loaf.script
+    type: template[any]
+    stability: development
+    brief: "Indexed script-attribution fields for a long animation frame."
+    note: "Actual keys use the form `loaf.script[<index>].<field>`; field types vary by script-attribution property."
+  - key: loaf.script_count
+    type: int
+    stability: development
+    brief: "Long Animation Frame entry attribute."
+  - key: loaf.style_and_layout_start
+    type: double
+    stability: development
+    brief: "Long Animation Frame entry attribute."

@@ -1,0 +1,20 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the fcp namespace.
+attributes:
+  - key: fcp
+    type: double
+    stability: development
+    brief: "Web Vital metric value."
+  - key: fcp.first_byte_to_fcp
+    type: double
+    stability: development
+    brief: "First Contentful Paint attribution attribute."
+  - key: fcp.load_state
+    type: string
+    stability: development
+    brief: "First Contentful Paint attribution attribute."
+  - key: fcp.time_to_first_byte
+    type: double
+    stability: development
+    brief: "First Contentful Paint attribution attribute."

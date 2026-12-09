@@ -1,0 +1,9 @@
+file_format: definition/2
+
+# Ios Splunk RUM attributes in the event namespace.
+attributes:
+  - key: event.domain
+    type: string
+    stability: development
+    brief: Domain assigned to an agent LogRecord event.
+    examples: [mrum, data]

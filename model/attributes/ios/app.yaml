@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Ios Splunk RUM attributes in the app namespace.
+attributes:
+  - key: app.previous_version
+    type: string
+    stability: development
+    brief: Previous application version when it exists and is non-empty.

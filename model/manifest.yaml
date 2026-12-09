@@ -1,0 +1,8 @@
+# Generated from ../versions.env by tools/render_weaver_manifest.rb.
+file_format: definition_manifest/2.0
+name: splunk-rum
+description: Semantic conventions for Splunk RUM agents.
+schema_url: https://splunk.com/schemas/rum/0.1.0
+dependencies:
+  - schema_url: https://opentelemetry.io/schemas/1.39.0
+    registry_path: https://github.com/open-telemetry/semantic-conventions@6d05e92070f0a5c9a5bbcd396d2ebe2103377f8c[model]

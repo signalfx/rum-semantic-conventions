@@ -1,0 +1,9 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the element namespace.
+attributes:
+  - key: element.dataset
+    type: template[string]
+    stability: development
+    brief: "Configured DOM data attributes captured on interaction and rage-click frustration spans."
+    note: "The suffix is the normalized name of a configured data attribute."

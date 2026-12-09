@@ -1,0 +1,52 @@
+file_format: definition/2
+
+events:
+  - name: session_replay_data
+    stability: development
+    requirement_level: opt_in
+    brief: Session Replay segment data and metadata.
+    note: >-
+      The iOS and Android native agents export this LogRecord when Session
+      Replay is enabled; Flutter and React Native forward the same native
+      record. The replay payload is carried in the LogRecord body. The iOS
+      agent adds event.domain and component. Android retains its compatibility
+      session ID. Android serializes the replay session ID prefix as
+      splunk.scriptInstance; the Web agent generates a random identifier.
+      Ordinary Android LogRecords are translated to spans and are defined in
+      android-spans.yaml.
+    attributes:
+      - ref: event.name
+        requirement_level: required
+        examples: [session_replay_data]
+        note: This deprecated attribute remains on the direct Session Replay LogRecord.
+      - ref: event.domain
+        requirement_level:
+          conditionally_required: On iOS Session Replay LogRecords.
+        examples: [mrum]
+      - ref: component
+        requirement_level:
+          conditionally_required: On iOS Session Replay LogRecords.
+        examples: [session.replay]
+      - ref: session.id
+        requirement_level:
+          conditionally_required: When a session identifier is available.
+      - ref: screen.name
+        requirement_level:
+          conditionally_required: When the agent snapshots the current screen on the LogRecord.
+      - ref: splunk.rumSessionId
+        requirement_level:
+          conditionally_required: On Android Session Replay LogRecords.
+      - ref: splunk.scriptInstance
+        requirement_level: required
+      - ref: segmentMetadata
+        requirement_level: required
+      - ref: rr-web.total-chunks
+        requirement_level: required
+        examples: [1.0]
+      - ref: rr-web.chunk
+        requirement_level: required
+        examples: [1.0]
+      - ref: rr-web.event
+        requirement_level: required
+      - ref: rr-web.offset
+        requirement_level: required

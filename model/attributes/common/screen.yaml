@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the screen namespace.
+attributes:
+  - key: screen.name
+    type: string
+    stability: development
+    brief: Current screen name attached to telemetry when known.

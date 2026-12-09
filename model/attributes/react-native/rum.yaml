@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# React Native Splunk RUM attributes in the rum namespace.
+attributes:
+  - key: rum.sdk.rn.version
+    type: string
+    stability: development
+    brief: Splunk React Native package version attached to native spans.

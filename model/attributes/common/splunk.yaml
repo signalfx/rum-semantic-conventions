@@ -1,0 +1,29 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the splunk namespace.
+attributes:
+  - key: splunk.rum.platform
+    type: string
+    stability: development
+    brief: Cross-platform agent layer that reported the error.
+  - key: splunk.rumSessionId
+    type: string
+    stability: development
+    brief: Session identifier emitted for Session Replay compatibility.
+  - key: splunk.rumVersion
+    type: string
+    stability: development
+    brief: Splunk RUM agent version associated with a Resource.
+  - key: splunk.scriptInstance
+    type: string
+    stability: development
+    brief: Session Replay agent or script instance identifier.
+    note: >-
+      The Web agent generates a random agent-instance identifier. Android
+      derives the value from the first 16 characters of the Session Replay
+      session identifier. The platform-specific generation method differs.
+  - key: splunk.sessionReplay
+    type: string
+    stability: development
+    brief: Session Replay marker attached to recording-state telemetry or replay Resources.
+    examples: [splunk]

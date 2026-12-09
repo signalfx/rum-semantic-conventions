@@ -1,0 +1,18 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the http namespace.
+attributes:
+  - key: http.request.header
+    type: template[any]
+    stability: development
+    brief: Value of a configured HTTP request header.
+    note: >-
+      The suffix is the configured header name converted to lowercase. iOS
+      emits a string value and Android emits a string array.
+  - key: http.response.header
+    type: template[any]
+    stability: development
+    brief: Value of a configured HTTP response header.
+    note: >-
+      The suffix is the configured header name converted to lowercase. iOS
+      emits a string value and Android emits a string array.

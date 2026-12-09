@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the prev namespace.
+attributes:
+  - key: prev.href
+    type: string
+    stability: development
+    brief: "Previous URL for a route-change span."

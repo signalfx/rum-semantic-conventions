@@ -1,0 +1,16 @@
+file_format: definition/2
+
+# Ios Splunk RUM attributes in attributes without a dotted namespace.
+attributes:
+  - key: code
+    type: int
+    stability: development
+    brief: Numeric error code for a custom-tracking error.
+  - key: domain
+    type: string
+    stability: development
+    brief: Error domain for a custom-tracking error.
+  - key: signalName
+    type: string
+    stability: development
+    brief: Crash signal name.

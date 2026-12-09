@@ -1,0 +1,25 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the messaging namespace.
+attributes:
+  - key: messaging.destination
+    type: string
+    stability: development
+    brief: "Socket.IO namespace used as the messaging destination."
+  - key: messaging.destination_kind
+    type:
+      members:
+        - id: topic
+          value: topic
+          brief: The Socket.IO namespace is treated as a topic.
+          stability: development
+    stability: development
+    brief: "Socket.IO destination kind, always topic."
+  - key: messaging.socket.io.event_name
+    type: string
+    stability: development
+    brief: "Socket.IO event name."
+  - key: messaging.socket.io.namespace
+    type: string
+    stability: development
+    brief: "Socket.IO namespace."

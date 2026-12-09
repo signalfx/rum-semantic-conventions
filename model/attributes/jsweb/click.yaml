@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the click namespace.
+attributes:
+  - key: click.span_id
+    type: string
+    stability: development
+    brief: "Span ID of the click associated with a frustration signal."

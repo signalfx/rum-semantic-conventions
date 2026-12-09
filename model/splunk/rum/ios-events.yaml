@@ -1,0 +1,41 @@
+file_format: definition/2
+
+events:
+  - name: session.start
+    stability: development
+    requirement_level: recommended
+    brief: The RUM agent started a session.
+    note: >-
+      This LogRecord is translated to a span by the iOS agent's LogRecord
+      exporter. A previous-session identifier is present when available.
+    attributes:
+      - ref: event.domain
+        requirement_level: required
+      - ref: event.name
+        requirement_level: required
+      - ref: component
+        requirement_level: required
+      - ref: session.id
+        requirement_level:
+          conditionally_required: When a session identifier is available.
+      - ref: session.previous_id
+        requirement_level:
+          conditionally_required: When the new session follows a previous session.
+
+  - name: splunk.sessionReplay.isRecording
+    stability: development
+    requirement_level: recommended
+    brief: Session Replay recording has started for the current session.
+    note: This LogRecord is translated to a span by the iOS agent.
+    attributes:
+      - ref: event.domain
+        requirement_level: required
+      - ref: event.name
+        requirement_level: required
+      - ref: component
+        requirement_level: required
+      - ref: session.id
+        requirement_level:
+          conditionally_required: When a session identifier is available.
+      - ref: splunk.sessionReplay
+        requirement_level: required

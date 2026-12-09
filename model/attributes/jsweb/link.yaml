@@ -1,0 +1,12 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the link namespace.
+attributes:
+  - key: link.interaction.spanId
+    type: string
+    stability: development
+    brief: Span ID of the interaction context preserved when a request starts a separate trace.
+  - key: link.interaction.traceId
+    type: string
+    stability: development
+    brief: Trace ID of the interaction context preserved when a request starts a separate trace.

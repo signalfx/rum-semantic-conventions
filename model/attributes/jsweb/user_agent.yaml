@@ -1,0 +1,20 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the user_agent namespace.
+attributes:
+  - key: user_agent.is_automated
+    type: boolean
+    stability: development
+    brief: Whether navigator.webdriver indicates browser automation.
+  - key: user_agent.is_bot
+    type: boolean
+    stability: development
+    brief: Agent bot-detection result for the user agent.
+  - key: user_agent.language
+    type: string
+    stability: development
+    brief: Browser preferred language.
+  - key: user_agent.mobile
+    type: boolean
+    stability: development
+    brief: User-Agent Client Hints mobile indicator when the browser exposes it.

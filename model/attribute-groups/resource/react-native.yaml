@@ -1,0 +1,63 @@
+file_format: definition/2
+
+# React Native resource attribute groups.
+attribute_groups:
+  - id: attributes.splunk.rum.react_native.resource.common
+    visibility: public
+    brief: Resource attributes for a React Native app, including its native host Resource.
+    note: >-
+      The React Native bridge supplies app configuration and the native agent
+      builds the remaining Resource attributes. The OS-specific keys are
+      conditional: Android supplies app.installation.id; iOS supplies
+      device.model.identifier and may supply app.build_id.
+      process.runtime.name and splunk.rumVersion are always present on Android
+      and are added to the Session Replay Resource
+      on iOS. service.name is overwritten with `unknown_service`; app is the
+      application name used by RUM consumers.
+    stability: development
+    attributes:
+      - ref: deployment.environment.name
+        requirement_level: required
+      - ref: app
+        requirement_level: required
+      - ref: app.version
+        requirement_level: required
+      - ref: app.installation.id
+        requirement_level:
+          conditionally_required: On Android hosts.
+      - ref: app.build_id
+        requirement_level:
+          conditionally_required: On iOS hosts.
+      - ref: rum.sdk.version
+        requirement_level: required
+      - ref: device.model.identifier
+        requirement_level:
+          conditionally_required: On iOS hosts.
+      - ref: device.id
+        requirement_level: required
+      - ref: device.model.name
+        requirement_level: required
+      - ref: device.manufacturer
+        requirement_level: required
+      - ref: os.name
+        requirement_level: required
+      - ref: os.version
+        requirement_level: required
+      - ref: os.description
+        requirement_level: required
+      - ref: os.type
+        requirement_level: required
+      - ref: service.name
+        requirement_level: required
+      - ref: telemetry.sdk.name
+        requirement_level: required
+      - ref: telemetry.sdk.language
+        requirement_level: required
+      - ref: telemetry.sdk.version
+        requirement_level: required
+      - ref: process.runtime.name
+        requirement_level:
+          conditionally_required: On Android hosts or on iOS Session Replay Resources.
+      - ref: splunk.rumVersion
+        requirement_level:
+          conditionally_required: On Android Resources or on iOS Session Replay Resources.

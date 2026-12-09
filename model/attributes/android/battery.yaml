@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Android Splunk RUM attributes in the battery namespace.
+attributes:
+  - key: battery.percent
+    type: double
+    stability: development
+    brief: Last observed battery percentage at crash time when available.

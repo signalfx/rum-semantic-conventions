@@ -1,0 +1,326 @@
+file_format: definition/2
+
+# Jsweb span attribute groups.
+attribute_groups:
+  - id: attributes.splunk.rum.web.span.common
+    visibility: public
+    brief: Common span attributes added by the Splunk RUM Web SDK.
+    note: >-
+      Includes attributes added to all modeled spans by the shared span
+      processor and attributes that are conditional or explicitly enabled.
+    stability: development
+    attributes:
+      - ref: browser.navigation.operation
+        requirement_level:
+          conditionally_required: When navigation metrics are enabled for the span.
+      - ref: location.href
+        requirement_level: required
+      - ref: environment
+        requirement_level:
+          conditionally_required: When a deployment environment is configured.
+      - ref: app.version
+        requirement_level:
+          conditionally_required: When an application version is configured.
+      - ref: splunk.rum.is_latest_tag
+        requirement_level:
+          conditionally_required: When the agent is loaded from the latest distribution tag.
+      - ref: splunk.rumSessionId
+        requirement_level:
+          conditionally_required: When the span belongs to an active RUM session and is not discarded for session timing or inactivity.
+      - ref: user.anonymous_id
+        requirement_level:
+          conditionally_required: When anonymous-user tracking is enabled and an anonymous ID is available.
+      - ref: browser.instance.visibility_state
+        requirement_level: required
+      - ref: user_agent.is_automated
+        requirement_level: required
+      - ref: user_agent.is_bot
+        requirement_level: required
+      - ref: user_agent.language
+        requirement_level: required
+      - ref: user_agent.mobile
+        requirement_level:
+          conditionally_required: When User-Agent Client Hints expose the mobile value.
+      - ref: deployment.environment
+        requirement_level:
+          conditionally_required: When a deployment environment is configured.
+      - ref: user_agent.original
+        requirement_level: required
+      - ref: user_agent.os.name
+        requirement_level: required
+      - ref: user_agent.os.version
+        requirement_level:
+          conditionally_required: When User-Agent Client Hints provide a platform version before the span starts.
+      - ref: browser.debug.hardware_concurrency
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.device_memory_gb
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.max_touch_points
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.cookie_enabled
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.do_not_track
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.languages
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.vendor
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.pdf_viewer_enabled
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.online
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.connection.type
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.connection.effective_type
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.connection.downlink
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.connection.rtt
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.connection.save_data
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and the browser exposes the value.
+      - ref: browser.debug.ua.brands
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and User-Agent Client Hints expose brand data.
+      - ref: browser.debug.ua.architecture
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and User-Agent Client Hints expose the value.
+      - ref: browser.debug.ua.bitness
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and User-Agent Client Hints expose the value.
+      - ref: browser.debug.ua.full_version
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and User-Agent Client Hints expose the value.
+      - ref: browser.debug.ua.full_version_list
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and User-Agent Client Hints expose version data.
+      - ref: browser.debug.ua.model
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and User-Agent Client Hints expose the value.
+      - ref: browser.debug.ua.wow64
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and User-Agent Client Hints expose the value.
+      - ref: browser.debug.storage.quota
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and StorageManager.estimate() exposes the value.
+      - ref: browser.debug.storage.usage
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and StorageManager.estimate() exposes the value.
+      - ref: browser.debug.storage.usage_details
+        requirement_level: opt_in
+        note: Collected only when experimental browser-debug capture is enabled and StorageManager.estimate() returns usage details.
+  - id: attributes.splunk.rum.web.webvitals
+    visibility: public
+    brief: Attributes emitted on Web Vitals measurement spans.
+    note: >-
+      Each span carries one metric value. Attribution fields are emitted only
+      when experimental Web Vitals attribution is enabled and the metric
+      provides the corresponding detail.
+    stability: development
+    attributes:
+      - ref: cls
+        requirement_level:
+          conditionally_required: When the span reports Cumulative Layout Shift.
+      - ref: fcp
+        requirement_level:
+          conditionally_required: When the span reports First Contentful Paint.
+      - ref: inp
+        requirement_level:
+          conditionally_required: When the span reports Interaction to Next Paint.
+      - ref: lcp
+        requirement_level:
+          conditionally_required: When the span reports Largest Contentful Paint.
+      - ref: ttfb
+        requirement_level:
+          conditionally_required: When the span reports Time to First Byte.
+      - ref: webvitals.metric_id
+        requirement_level: opt_in
+        note: Emitted when experimental Web Vitals attribution is enabled.
+      - ref: webvitals.delta
+        requirement_level: opt_in
+        note: Emitted when experimental Web Vitals attribution is enabled.
+      - ref: webvitals.navigation_type
+        requirement_level: opt_in
+        note: Emitted when experimental Web Vitals attribution is enabled.
+      - ref: cls.largest_shift_target
+        requirement_level: opt_in
+        note: Emitted for CLS spans when attribution is enabled and a target is available.
+      - ref: cls.largest_shift_time
+        requirement_level: opt_in
+        note: Emitted for CLS spans when attribution is enabled and the value is available.
+      - ref: cls.largest_shift_value
+        requirement_level: opt_in
+        note: Emitted for CLS spans when attribution is enabled and the value is available.
+      - ref: cls.load_state
+        requirement_level: opt_in
+        note: Emitted for CLS spans when attribution is enabled and the load state is available.
+      - ref: cls.largest_shift_source.previous_rect.x
+        requirement_level: opt_in
+        note: Emitted for CLS spans when attribution is enabled and the rectangle is available.
+      - ref: cls.largest_shift_source.previous_rect.y
+        requirement_level: opt_in
+        note: Emitted for CLS spans when attribution is enabled and the rectangle is available.
+      - ref: cls.largest_shift_source.previous_rect.width
+        requirement_level: opt_in
+        note: Emitted for CLS spans when attribution is enabled and the rectangle is available.
+      - ref: cls.largest_shift_source.previous_rect.height
+        requirement_level: opt_in
+        note: Emitted for CLS spans when attribution is enabled and the rectangle is available.
+      - ref: cls.largest_shift_source.current_rect.x
+        requirement_level: opt_in
+        note: Emitted for CLS spans when attribution is enabled and the rectangle is available.
+      - ref: cls.largest_shift_source.current_rect.y
+        requirement_level: opt_in
+        note: Emitted for CLS spans when attribution is enabled and the rectangle is available.
+      - ref: cls.largest_shift_source.current_rect.width
+        requirement_level: opt_in
+        note: Emitted for CLS spans when attribution is enabled and the rectangle is available.
+      - ref: cls.largest_shift_source.current_rect.height
+        requirement_level: opt_in
+        note: Emitted for CLS spans when attribution is enabled and the rectangle is available.
+      - ref: fcp.time_to_first_byte
+        requirement_level: opt_in
+        note: Emitted for FCP spans when attribution is enabled and the value is available.
+      - ref: fcp.first_byte_to_fcp
+        requirement_level: opt_in
+        note: Emitted for FCP spans when attribution is enabled and the value is available.
+      - ref: fcp.load_state
+        requirement_level: opt_in
+        note: Emitted for FCP spans when attribution is enabled and the load state is available.
+      - ref: inp.interaction_target
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and a target is available.
+      - ref: inp.interaction_time
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and the value is available.
+      - ref: inp.interaction_type
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and the value is available.
+      - ref: inp.next_paint_time
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and the value is available.
+      - ref: inp.input_delay
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and the value is available.
+      - ref: inp.processing_duration
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and the value is available.
+      - ref: inp.presentation_delay
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and the value is available.
+      - ref: inp.load_state
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and the load state is available.
+      - ref: inp.total_script_duration
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and the value is available.
+      - ref: inp.total_style_and_layout_duration
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and the value is available.
+      - ref: inp.total_paint_duration
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and the value is available.
+      - ref: inp.total_unattributed_duration
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and the value is available.
+      - ref: inp.longest_script_subpart
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and the value is available.
+      - ref: inp.longest_script_intersecting_duration
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and the value is available.
+      - ref: inp.longest_script.duration
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and a longest script is available.
+      - ref: inp.longest_script.execution_start
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and a longest script is available.
+      - ref: inp.longest_script.invoker
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and a longest script is available.
+      - ref: inp.longest_script.invoker_type
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and a longest script is available.
+      - ref: inp.longest_script.pause_duration
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and a longest script is available.
+      - ref: inp.longest_script.source_char_position
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and a longest script is available.
+      - ref: inp.longest_script.source_function_name
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and a longest script is available.
+      - ref: inp.longest_script.source_url
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and a longest script is available.
+      - ref: inp.longest_script.start_time
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and a longest script is available.
+      - ref: inp.longest_script.window_attribution
+        requirement_level: opt_in
+        note: Emitted for INP spans when attribution is enabled and a longest script is available.
+      - ref: lcp.target
+        requirement_level: opt_in
+        note: Emitted for LCP spans when attribution is enabled and a target is available.
+      - ref: lcp.url
+        requirement_level: opt_in
+        note: Emitted for LCP spans when attribution is enabled and a resource URL is available.
+      - ref: lcp.time_to_first_byte
+        requirement_level: opt_in
+        note: Emitted for LCP spans when attribution is enabled and the value is available.
+      - ref: lcp.resource_load_delay
+        requirement_level: opt_in
+        note: Emitted for LCP spans when attribution is enabled and the value is available.
+      - ref: lcp.resource_load_duration
+        requirement_level: opt_in
+        note: Emitted for LCP spans when attribution is enabled and the value is available.
+      - ref: lcp.element_render_delay
+        requirement_level: opt_in
+        note: Emitted for LCP spans when attribution is enabled and the value is available.
+      - ref: lcp.resource.transfer_size
+        requirement_level: opt_in
+        note: Emitted for LCP spans when attribution is enabled and resource timing exposes the size.
+      - ref: lcp.resource.initiator_type
+        requirement_level: opt_in
+        note: Emitted for LCP spans when attribution is enabled and resource timing exposes the initiator type.
+      - ref: http.response.body.size
+        requirement_level: opt_in
+        note: Emitted for LCP spans when attribution is enabled and resource timing exposes the encoded body size.
+      - ref: http.response.body.uncompressed_size
+        requirement_level: opt_in
+        note: Emitted for LCP spans when attribution is enabled and resource timing exposes the decoded body size.
+      - ref: http.response.status_code
+        requirement_level: opt_in
+        note: Emitted for LCP spans when attribution is enabled and resource timing exposes a response status.
+      - ref: network.protocol.name
+        requirement_level: opt_in
+        note: Emitted for LCP spans when attribution is enabled and resource timing exposes the negotiated protocol.
+      - ref: ttfb.waiting_duration
+        requirement_level: opt_in
+        note: Emitted for TTFB spans when attribution is enabled and the value is available.
+      - ref: ttfb.cache_duration
+        requirement_level: opt_in
+        note: Emitted for TTFB spans when attribution is enabled and the value is available.
+      - ref: ttfb.dns_duration
+        requirement_level: opt_in
+        note: Emitted for TTFB spans when attribution is enabled and the value is available.
+      - ref: ttfb.connection_duration
+        requirement_level: opt_in
+        note: Emitted for TTFB spans when attribution is enabled and the value is available.
+      - ref: ttfb.request_duration
+        requirement_level: opt_in
+        note: Emitted for TTFB spans when attribution is enabled and the value is available.

@@ -1,0 +1,56 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the cls namespace.
+attributes:
+  - key: cls
+    type: double
+    stability: development
+    brief: "Web Vital metric value."
+  - key: cls.largest_shift_source.current_rect.height
+    type: double
+    stability: development
+    brief: "Largest layout-shift source rectangle coordinate."
+  - key: cls.largest_shift_source.current_rect.width
+    type: double
+    stability: development
+    brief: "Largest layout-shift source rectangle coordinate."
+  - key: cls.largest_shift_source.current_rect.x
+    type: double
+    stability: development
+    brief: "Largest layout-shift source rectangle coordinate."
+  - key: cls.largest_shift_source.current_rect.y
+    type: double
+    stability: development
+    brief: "Largest layout-shift source rectangle coordinate."
+  - key: cls.largest_shift_source.previous_rect.height
+    type: double
+    stability: development
+    brief: "Largest layout-shift source rectangle coordinate."
+  - key: cls.largest_shift_source.previous_rect.width
+    type: double
+    stability: development
+    brief: "Largest layout-shift source rectangle coordinate."
+  - key: cls.largest_shift_source.previous_rect.x
+    type: double
+    stability: development
+    brief: "Largest layout-shift source rectangle coordinate."
+  - key: cls.largest_shift_source.previous_rect.y
+    type: double
+    stability: development
+    brief: "Largest layout-shift source rectangle coordinate."
+  - key: cls.largest_shift_target
+    type: string
+    stability: development
+    brief: "Cumulative Layout Shift attribution attribute."
+  - key: cls.largest_shift_time
+    type: double
+    stability: development
+    brief: "Cumulative Layout Shift attribution attribute."
+  - key: cls.largest_shift_value
+    type: double
+    stability: development
+    brief: "Cumulative Layout Shift attribution attribute."
+  - key: cls.load_state
+    type: string
+    stability: development
+    brief: "Cumulative Layout Shift attribution attribute."

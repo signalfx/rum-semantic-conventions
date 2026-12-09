@@ -1,0 +1,12 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the error namespace.
+attributes:
+  - key: error.source
+    type: string
+    stability: development
+    brief: Source information associated with an error span.
+    note: >-
+      Browser click-error spans use the associated error span name. Flutter
+      and React Native reported-error spans use the selected error-origin
+      category; each span convention documents its values.

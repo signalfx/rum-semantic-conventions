@@ -1,0 +1,22 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the rr-web namespace.
+attributes:
+  - key: rr-web.chunk
+    type: double
+    stability: development
+    brief: Session Replay chunk number.
+    examples: [1.0]
+  - key: rr-web.event
+    type: int
+    stability: development
+    brief: Session Replay event sequence index.
+  - key: rr-web.offset
+    type: double
+    stability: development
+    brief: Session Replay event offset.
+  - key: rr-web.total-chunks
+    type: double
+    stability: development
+    brief: Session Replay total-chunk count.
+    examples: [1.0]

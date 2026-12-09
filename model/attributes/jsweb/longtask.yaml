@@ -1,0 +1,48 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the longtask namespace.
+attributes:
+  - key: longtask.attribution.container_id
+    type: string
+    stability: development
+    brief: "Unindexed long-task attribution field."
+  - key: longtask.attribution.container_name
+    type: string
+    stability: development
+    brief: "Unindexed long-task attribution field."
+  - key: longtask.attribution.container_src
+    type: string
+    stability: development
+    brief: "Unindexed long-task attribution field."
+  - key: longtask.attribution.container_type
+    type: string
+    stability: development
+    brief: "Unindexed long-task attribution field."
+  - key: longtask.attribution.duration
+    type: double
+    stability: development
+    brief: "Unindexed long-task attribution field."
+  - key: longtask.attribution.entry_type
+    type: string
+    stability: development
+    brief: "Unindexed long-task attribution field."
+  - key: longtask.attribution.name
+    type: string
+    stability: development
+    brief: "Unindexed long-task attribution field."
+  - key: longtask.attribution.start_time
+    type: double
+    stability: development
+    brief: "Unindexed long-task attribution field."
+  - key: longtask.duration
+    type: double
+    stability: development
+    brief: "Long-task duration in milliseconds."
+  - key: longtask.entry_type
+    type: string
+    stability: development
+    brief: "Performance long-task entry type."
+  - key: longtask.name
+    type: string
+    stability: development
+    brief: "Performance long-task entry name."

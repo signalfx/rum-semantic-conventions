@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Android Splunk RUM attributes in the activity namespace.
+attributes:
+  - key: activity.name
+    type: string
+    stability: development
+    brief: Flattened Activity component name on slow- and frozen-render spans.

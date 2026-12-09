@@ -1,0 +1,12 @@
+file_format: definition/2
+
+# Flutter Splunk RUM attributes in the workflow namespace.
+attributes:
+  - key: workflow.end.time
+    type: int
+    stability: development
+    brief: Unix epoch time in milliseconds when a Flutter workflow ends.
+  - key: workflow.start.time
+    type: int
+    stability: development
+    brief: Unix epoch time in milliseconds when a Flutter workflow starts.

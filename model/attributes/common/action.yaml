@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the action namespace.
+attributes:
+  - key: action.name
+    type: string
+    stability: development
+    brief: Name of a captured user interaction action.

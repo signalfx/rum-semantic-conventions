@@ -1,0 +1,22 @@
+# Generate only attributes defined by this registry. OTel attributes resolved
+# from dependencies are intentionally not emitted in these Splunk packages.
+templates:
+  - template: typescript.j2
+    filter: 'semconv_grouped_attributes({v2: true, exclude_deprecated: false})'
+    application_mode: single
+    file_name: typescript/src/attribute-keys.ts
+
+  - template: kotlin.j2
+    filter: 'semconv_grouped_attributes({v2: true, exclude_deprecated: false})'
+    application_mode: single
+    file_name: kotlin/src/main/kotlin/com/splunk/rum/semconv/RumAttributeKeys.kt
+
+  - template: swift.j2
+    filter: 'semconv_grouped_attributes({v2: true, exclude_deprecated: false})'
+    application_mode: single
+    file_name: swift/Sources/SplunkRumSemConv/RumAttributeKeys.swift
+
+  - template: dart.j2
+    filter: 'semconv_grouped_attributes({v2: true, exclude_deprecated: false})'
+    application_mode: single
+    file_name: dart/lib/rum_attribute_keys.dart

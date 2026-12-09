@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the rum namespace.
+attributes:
+  - key: rum.sdk.version
+    type: string
+    stability: development
+    brief: Splunk RUM SDK version associated with a Resource.

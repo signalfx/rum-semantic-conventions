@@ -1,0 +1,201 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the browser namespace.
+attributes:
+  # Optional browser-debug attributes, enabled by experimental configuration.
+  - key: browser.debug.connection.downlink
+    type: double
+    stability: development
+    brief: Estimated downlink speed from the Network Information API.
+  - key: browser.debug.connection.effective_type
+    type: string
+    stability: development
+    brief: Network Information API effective connection type.
+  - key: browser.debug.connection.rtt
+    type: double
+    stability: development
+    brief: Estimated network round-trip time.
+  - key: browser.debug.connection.save_data
+    type: boolean
+    stability: development
+    brief: Network Information API data-saver flag.
+  - key: browser.debug.connection.type
+    type: string
+    stability: development
+    brief: Network Information API connection type.
+  - key: browser.debug.cookie_enabled
+    type: boolean
+    stability: development
+    brief: Browser cookie-enabled flag.
+  - key: browser.debug.device_memory_gb
+    type: double
+    stability: development
+    brief: Approximate device memory in GiB when exposed.
+  - key: browser.debug.do_not_track
+    type: string
+    stability: development
+    brief: Browser do-not-track value when exposed.
+  - key: browser.debug.hardware_concurrency
+    type: int
+    stability: development
+    brief: Reported logical processor count.
+  - key: browser.debug.languages
+    type: string
+    stability: development
+    brief: JSON-serialized browser language preference list.
+  - key: browser.debug.max_touch_points
+    type: int
+    stability: development
+    brief: Maximum simultaneous touch points reported by the browser.
+  - key: browser.debug.online
+    type: boolean
+    stability: development
+    brief: Navigator online flag.
+  - key: browser.debug.pdf_viewer_enabled
+    type: boolean
+    stability: development
+    brief: Browser PDF-viewer-enabled flag.
+  - key: browser.debug.storage.quota
+    type: double
+    stability: development
+    brief: Estimated browser storage quota.
+  - key: browser.debug.storage.usage
+    type: double
+    stability: development
+    brief: Estimated browser storage usage.
+  - key: browser.debug.storage.usage_details
+    type: template[double]
+    stability: development
+    brief: Per-storage-kind usage reported by StorageManager.estimate; the suffix is a browser-provided storage kind converted to snake case.
+  - key: browser.debug.ua.architecture
+    type: string
+    stability: development
+    brief: High-entropy User-Agent Client Hints architecture.
+  - key: browser.debug.ua.bitness
+    type: string
+    stability: development
+    brief: High-entropy User-Agent Client Hints bitness.
+  - key: browser.debug.ua.brands
+    type: string
+    stability: development
+    brief: JSON-serialized low-entropy User-Agent Client Hints brand/version list.
+  - key: browser.debug.ua.full_version
+    type: string
+    stability: development
+    brief: High-entropy full user-agent version.
+  - key: browser.debug.ua.full_version_list
+    type: string
+    stability: development
+    brief: JSON-serialized high-entropy brand/version list.
+  - key: browser.debug.ua.model
+    type: string
+    stability: development
+    brief: High-entropy device model.
+  - key: browser.debug.ua.wow64
+    type: boolean
+    stability: development
+    brief: High-entropy WoW64 indicator.
+  - key: browser.debug.vendor
+    type: string
+    stability: development
+    brief: Browser vendor string.
+  - key: browser.element.class
+    type: string
+    stability: development
+    brief: "Class value of the tracked blocking element."
+  - key: browser.element.completion
+    type:
+      members:
+        - id: completed
+          value: completed
+          brief: The blocking element completed before the maximum duration.
+          stability: development
+        - id: interrupted
+          value: interrupted
+          brief: The blocking element's tracking was interrupted.
+          stability: development
+        - id: timeout
+          value: timeout
+          brief: The blocking element exceeded the maximum tracked duration.
+          stability: development
+        - id: visibility_hidden
+          value: visibility_hidden
+          brief: The document became hidden while the blocking element was tracked.
+          stability: development
+    stability: development
+    brief: "Blocking-element completion reason."
+  - key: browser.element.id
+    type: string
+    stability: development
+    brief: "ID of the tracked blocking element."
+  - key: browser.element.selector
+    type: string
+    stability: development
+    brief: "Configured selector or selector list that matched a blocking element."
+  - key: browser.element.tag
+    type: string
+    stability: development
+    brief: "Tag name of the tracked blocking element."
+  - key: browser.element.xpath
+    type: string
+    stability: development
+    brief: "XPath-like selector for the tracked blocking element."
+  - key: browser.instance.id
+    type: string
+    stability: development
+    brief: Browser-instance identifier when one is available.
+  - key: browser.instance.visibility_state
+    type: string
+    stability: development
+    brief: Document visibility state when the span starts.
+  - key: browser.navigation.detected_resource_count
+    type: int
+    stability: development
+    brief: Number of resources detected during navigation monitoring.
+  - key: browser.navigation.last_loaded_resources
+    type: string
+    stability: development
+    brief: JSON-serialized list of the most recently loaded resources.
+  - key: browser.navigation.loading_resource_count
+    type: int
+    stability: development
+    brief: Number of resources still loading when navigation completion is determined.
+  - key: browser.navigation.loading_resource_urls
+    type: string
+    stability: development
+    brief: JSON-serialized URLs of resources still loading at navigation completion.
+  - key: browser.navigation.longest_loaded_resource
+    type: string
+    stability: development
+    brief: JSON serialization of the resource that took the longest to load.
+  - key: browser.navigation.operation
+    type: string
+    stability: development
+    brief: Operation represented by a browser navigation span.
+    examples: [documentLoad, routeChange]
+  - key: browser.navigation.page_completion_source
+    type: string
+    stability: development
+    brief: Monitor or condition that caused navigation completion.
+  - key: browser.navigation.page_completion_time
+    type: double
+    stability: development
+    brief: Elapsed time in milliseconds until the navigation completion condition is met.
+  - key: browser.navigation.page_span_id
+    type: string
+    stability: development
+    brief: Span ID of the navigation page span associated with this span.
+  - key: browser.navigation.pct_relevant
+    type: double
+    stability: development
+    brief: Percentage of this span's duration considered relevant to the active navigation.
+
+  - key: browser.navigation.quiet_timer_reset_count
+    type: int
+    stability: development
+    brief: Number of times the navigation quiet-period timer was reset.
+  - key: browser.navigation.status
+    type: string
+    stability: development
+    brief: Completion outcome of the navigation metrics collection.
+    examples: [completed, interrupted, timeout]

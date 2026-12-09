@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Android Splunk RUM attributes in the storage namespace.
+attributes:
+  - key: storage.free
+    type: int
+    stability: development
+    brief: Free bytes in the application's files directory at crash time.

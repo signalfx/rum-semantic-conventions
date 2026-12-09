@@ -1,0 +1,40 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the lcp namespace.
+attributes:
+  - key: lcp
+    type: double
+    stability: development
+    brief: "Web Vital metric value."
+  - key: lcp.element_render_delay
+    type: double
+    stability: development
+    brief: "Largest Contentful Paint attribution attribute."
+  - key: lcp.resource.initiator_type
+    type: string
+    stability: development
+    brief: "Initiator type of the LCP resource."
+  - key: lcp.resource.transfer_size
+    type: double
+    stability: development
+    brief: "Transfer size of the LCP resource."
+  - key: lcp.resource_load_delay
+    type: double
+    stability: development
+    brief: "Largest Contentful Paint attribution attribute."
+  - key: lcp.resource_load_duration
+    type: double
+    stability: development
+    brief: "Largest Contentful Paint attribution attribute."
+  - key: lcp.target
+    type: string
+    stability: development
+    brief: "Largest Contentful Paint attribution attribute."
+  - key: lcp.time_to_first_byte
+    type: double
+    stability: development
+    brief: "Largest Contentful Paint attribution attribute."
+  - key: lcp.url
+    type: string
+    stability: development
+    brief: "Largest Contentful Paint attribution attribute."

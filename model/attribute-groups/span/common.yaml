@@ -1,0 +1,45 @@
+file_format: definition/2
+
+# Shared span attribute groups.
+attribute_groups:
+  - id: attributes.splunk.rum.mobile.span.common
+    visibility: public
+    brief: Attributes shared across spans from native mobile agents.
+    note: >-
+      session.id and screen.name are set on mobile spans. The remaining
+      attributes are conditional on session history, user tracking, or current
+      network state. app.installation.id is emitted on iOS spans; Android
+      places it on the Resource instead.
+    stability: development
+    attributes:
+      - ref: session.id
+        requirement_level: required
+      - ref: session.previous_id
+        requirement_level:
+          conditionally_required: When the native agent has a previous session identifier.
+      - ref: screen.name
+        requirement_level: required
+      - ref: user.anonymous_id
+        requirement_level:
+          conditionally_required: When an anonymous user identifier is available.
+      - ref: app.installation.id
+        requirement_level:
+          conditionally_required: On iOS hosts.
+      - ref: network.connection.type
+        requirement_level:
+          conditionally_required: When the network monitor has produced a current network snapshot.
+      - ref: network.connection.subtype
+        requirement_level:
+          conditionally_required: When a current mobile network subtype is available.
+      - ref: network.carrier.name
+        requirement_level:
+          conditionally_required: When a current carrier name is available.
+      - ref: network.carrier.mcc
+        requirement_level:
+          conditionally_required: When a current mobile country code is available.
+      - ref: network.carrier.mnc
+        requirement_level:
+          conditionally_required: When a current mobile network code is available.
+      - ref: network.carrier.icc
+        requirement_level:
+          conditionally_required: When a current ISO country code is available.

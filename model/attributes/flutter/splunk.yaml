@@ -1,0 +1,9 @@
+file_format: definition/2
+
+# Flutter Splunk RUM attributes in the splunk namespace.
+attributes:
+  - key: splunk.app.framework.flutter.version
+    type: string
+    stability: development
+    brief: Flutter framework version attached to native spans.
+    note: Falls back to `unknown` when the Flutter build does not expose a framework version.

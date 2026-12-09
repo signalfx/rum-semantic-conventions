@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the workflow namespace.
+attributes:
+  - key: workflow.name
+    type: string
+    stability: development
+    brief: Name of an application-tracked workflow.

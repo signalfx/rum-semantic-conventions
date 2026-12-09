@@ -1,0 +1,21 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the start namespace.
+attributes:
+  - key: start.type
+    type:
+      members:
+        - id: cold
+          value: cold
+          brief: The application was launched from a stopped state.
+          stability: development
+        - id: warm
+          value: warm
+          brief: The application was resumed after being in the background.
+          stability: development
+        - id: hot
+          value: hot
+          brief: The application returned to the foreground without a full restart.
+          stability: development
+    stability: development
+    brief: Application start category.

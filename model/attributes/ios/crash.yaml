@@ -1,0 +1,40 @@
+file_format: definition/2
+
+# Ios Splunk RUM attributes in the crash namespace.
+attributes:
+  - key: crash.address
+    type: string
+    stability: development
+    brief: Crash fault address converted to a string.
+  - key: crash.app.build_id
+    type: string
+    stability: development
+    brief: Application build identifier archived before a crash.
+  - key: crash.batteryLevel
+    type: string
+    stability: development
+    brief: Last archived battery-level representation before a crash.
+  - key: crash.freeDiskSpace
+    type: string
+    stability: development
+    brief: Last archived free-disk-space representation before a crash.
+  - key: crash.freeMemory
+    type: string
+    stability: development
+    brief: Last archived free-memory representation before a crash.
+  - key: crash.isNative
+    type: boolean
+    stability: development
+    brief: Whether the crash report describes a native process crash.
+  - key: crash.observedTimestamp
+    type: string
+    stability: development
+    brief: Formatted timestamp at which a pending crash report was processed.
+  - key: crash.processPath
+    type: string
+    stability: development
+    brief: Executable process path associated with a crash or error diagnostic.
+  - key: crash.timestamp
+    type: string
+    stability: development
+    brief: Formatted timestamp at which a crash occurred.

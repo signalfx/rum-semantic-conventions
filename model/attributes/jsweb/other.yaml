@@ -1,0 +1,44 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in attributes without a dotted namespace.
+attributes:
+  - key: environment
+    type: string
+    stability: development
+    brief: Legacy duplicate of the configured deployment environment.
+  - key: event_type
+    type: string
+    stability: development
+    brief: "DOM interaction event type."
+  - key: hidden
+    type: boolean
+    stability: development
+    brief: "Whether the document became hidden for a visibility-change span."
+  - key: online
+    type: boolean
+    stability: development
+    brief: "Connectivity state for an online/offline transition span."
+  - key: protocol
+    type: string
+    stability: development
+    brief: "Negotiated WebSocket subprotocol."
+  - key: protocols
+    type: string
+    stability: development
+    brief: "Requested WebSocket subprotocol or JSON-serialized list."
+  - key: target_interactive
+    type: boolean
+    stability: development
+    brief: "Whether the interaction target is classified as interactive."
+  - key: target_src
+    type: string
+    stability: development
+    brief: "Sanitized source URL of a resource that failed to load."
+  - key: target_text
+    type: string
+    stability: development
+    brief: "Privacy-filtered text or fallback tag for a click target."
+  - key: thrashing_score
+    type: double
+    stability: development
+    brief: "Computed cursor-thrashing score."

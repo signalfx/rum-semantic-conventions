@@ -1,0 +1,12 @@
+file_format: definition/2
+
+# Android Splunk RUM attributes in the service namespace.
+attributes:
+  - key: service.application_id
+    type: string
+    stability: development
+    brief: Android application ID attached to error, crash, and ANR spans.
+  - key: service.version_code
+    type: string
+    stability: development
+    brief: Android package version code attached to error, crash, and ANR spans.

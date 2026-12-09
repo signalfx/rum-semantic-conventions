@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the user namespace.
+attributes:
+  - key: user.anonymous_id
+    type: string
+    stability: development
+    brief: Current anonymous user identifier when tracking is allowed and an identifier is available.

@@ -1,0 +1,43 @@
+file_format: definition/2
+
+# Android span attribute groups.
+attribute_groups:
+  - id: attributes.splunk.rum.android.span.common
+    visibility: public
+    brief: Attributes added across Android RUM spans by shared agent processors.
+    note: >-
+      session.id is always set by the session processor. session.previous_id
+      is set when there is a previous session. screen.name is always set,
+      defaulting to unknown before navigation. user.anonymous_id is added only
+      when an identifier is available. Current network attributes are included
+      when the Android network monitor has produced a current network snapshot.
+    stability: development
+    attributes:
+      - ref: session.id
+        requirement_level: required
+      - ref: session.previous_id
+        requirement_level:
+          conditionally_required: When the current span has a previous session identifier.
+      - ref: screen.name
+        requirement_level: required
+      - ref: user.anonymous_id
+        requirement_level:
+          conditionally_required: When an anonymous user identifier is available.
+      - ref: network.connection.type
+        requirement_level:
+          conditionally_required: When the current network transport is available.
+      - ref: network.connection.subtype
+        requirement_level:
+          conditionally_required: When the current mobile network has a subtype.
+      - ref: network.carrier.name
+        requirement_level:
+          conditionally_required: When the current network has a carrier name.
+      - ref: network.carrier.mcc
+        requirement_level:
+          conditionally_required: When the current network has a mobile country code.
+      - ref: network.carrier.mnc
+        requirement_level:
+          conditionally_required: When the current network has a mobile network code.
+      - ref: network.carrier.icc
+        requirement_level:
+          conditionally_required: When the current network has an ISO country code.

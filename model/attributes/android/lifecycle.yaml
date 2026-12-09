@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Android Splunk RUM attributes in the lifecycle namespace.
+attributes:
+  - key: lifecycle.action
+    type: string
+    stability: development
+    brief: Configured UI lifecycle action on Activity and Fragment spans.

@@ -1,0 +1,57 @@
+file_format: definition/2
+
+# Ios resource attribute groups.
+attribute_groups:
+  - id: attributes.splunk.rum.ios.resource.common
+    visibility: public
+    brief: Resource attributes emitted by the Splunk RUM iOS agent.
+    note: >-
+      The group covers trace and Session Replay Resources. process.runtime.name
+      and splunk.rumVersion are specific to the Resource attached to Session
+      Replay LogRecords. app.previous_version is present only when an earlier
+      non-empty application version is available.
+    stability: development
+    attributes:
+      - ref: deployment.environment.name
+        requirement_level: required
+      - ref: app
+        requirement_level: required
+      - ref: app.version
+        requirement_level: required
+      - ref: app.build_id
+        requirement_level: required
+      - ref: app.previous_version
+        requirement_level:
+          conditionally_required: When a previous non-empty application version is available.
+      - ref: rum.sdk.version
+        requirement_level: required
+      - ref: device.model.identifier
+        requirement_level: required
+      - ref: device.manufacturer
+        requirement_level: required
+      - ref: device.id
+        requirement_level: required
+      - ref: device.model.name
+        requirement_level: required
+      - ref: os.name
+        requirement_level: required
+      - ref: os.version
+        requirement_level: required
+      - ref: os.description
+        requirement_level: required
+      - ref: os.type
+        requirement_level: required
+      - ref: service.name
+        requirement_level: required
+      - ref: telemetry.sdk.name
+        requirement_level: required
+      - ref: telemetry.sdk.language
+        requirement_level: required
+      - ref: telemetry.sdk.version
+        requirement_level: required
+      - ref: process.runtime.name
+        requirement_level:
+          conditionally_required: When exporting a Session Replay LogRecord Resource.
+      - ref: splunk.rumVersion
+        requirement_level:
+          conditionally_required: When exporting a Session Replay LogRecord Resource.

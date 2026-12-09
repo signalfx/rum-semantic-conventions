@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Android Splunk RUM attributes in the splunk namespace.
+attributes:
+  - key: splunk.build_id
+    type: string
+    stability: development
+    brief: Mapping-file build identifier attached to error, crash, and ANR spans when available.

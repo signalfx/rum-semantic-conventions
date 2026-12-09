@@ -1,0 +1,9 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the screen namespace.
+attributes:
+  - key: screen.xy
+    type: string
+    stability: development
+    brief: Browser screen dimensions formatted as width x height.
+    examples: [1920x1080]

@@ -1,0 +1,37 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in attributes without a dotted namespace.
+attributes:
+  - key: component
+    type: string
+    stability: development
+    brief: Instrumentation component identifier attached to an instrumentation-created span.
+    examples: [fetch, xml-http-request, document-load]
+  - key: config_settings
+    type: string
+    stability: development
+    brief: Serialized agent configuration settings.
+  - key: count
+    type: int
+    stability: development
+    brief: Number of occurrences represented by a span.
+  - key: frustration_type
+    type: string
+    stability: development
+    brief: Detected user frustration category.
+  - key: interaction_type
+    type: string
+    stability: development
+    brief: Interaction category associated with a frustration signal.
+  - key: segmentMetadata
+    type: string
+    stability: development
+    brief: JSON-serialized Session Replay segment metadata.
+  - key: target_element
+    type: string
+    stability: development
+    brief: Element or view type associated with an interaction target.
+  - key: target_xpath
+    type: string
+    stability: development
+    brief: Agent-built path identifying an interaction target.

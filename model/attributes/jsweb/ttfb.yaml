@@ -1,0 +1,28 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the ttfb namespace.
+attributes:
+  - key: ttfb
+    type: double
+    stability: development
+    brief: "Web Vital metric value."
+  - key: ttfb.cache_duration
+    type: double
+    stability: development
+    brief: "Time to First Byte attribution duration."
+  - key: ttfb.connection_duration
+    type: double
+    stability: development
+    brief: "Time to First Byte attribution duration."
+  - key: ttfb.dns_duration
+    type: double
+    stability: development
+    brief: "Time to First Byte attribution duration."
+  - key: ttfb.request_duration
+    type: double
+    stability: development
+    brief: "Time to First Byte attribution duration."
+  - key: ttfb.waiting_duration
+    type: double
+    stability: development
+    brief: "Time to First Byte attribution duration."

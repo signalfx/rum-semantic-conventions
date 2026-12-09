@@ -1,0 +1,17 @@
+file_format: definition/2
+
+# Shared Splunk RUM attributes in the network namespace.
+attributes:
+  - key: network.status
+    type:
+      members:
+        - id: available
+          value: available
+          brief: The device has network connectivity.
+          stability: development
+        - id: lost
+          value: lost
+          brief: The device has no network connectivity.
+          stability: development
+    stability: development
+    brief: Network availability state.

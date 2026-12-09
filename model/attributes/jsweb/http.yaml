@@ -1,0 +1,18 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the http namespace.
+attributes:
+  - key: http.cache.hit
+    type: boolean
+    stability: development
+    brief: Whether resource timing data indicates that a resource was served from browser cache.
+  - key: http.response.body.uncompressed_size
+    type: double
+    stability: development
+    brief: "Decoded body size of the LCP resource."
+  # The pinned OTel instrumentation packages emit this key, but it is not
+  # defined in the pinned OTel semantic-conventions registry.
+  - key: http.status_text
+    type: string
+    stability: development
+    brief: HTTP response status text reported by the browser.

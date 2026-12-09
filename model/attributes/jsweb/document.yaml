@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the document namespace.
+attributes:
+  - key: document.referrer
+    type: string
+    stability: development
+    brief: Referring document URL recorded on the initial document-load span.

@@ -1,0 +1,12 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the synthetics namespace.
+attributes:
+  - key: Synthetics-RunId
+    type: string
+    stability: development
+    brief: Splunk Synthetics run identifier exposed by the page.
+  - key: Synthetics-TestId
+    type: string
+    stability: development
+    brief: Splunk Synthetics test identifier exposed by the page.

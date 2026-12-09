@@ -1,0 +1,420 @@
+file_format: definition/2
+
+spans:
+  - type: splunk.rum.android.app.start
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Application startup timing recorded by the Android agent.
+    name:
+      note: The span is named `AppStart`.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [appstart]
+      - ref: start.type
+        requirement_level: required
+        examples: [cold, warm, hot]
+        note: The instrumentation classifies starts as `cold`, `warm`, or `hot`.
+      - ref: last.screen.name
+        requirement_level:
+          conditionally_required: When a previous screen name is known.
+    note: >-
+      The instrumentation sets screen.name to unknown. Startup milestones may
+      also be recorded as timestamped span events; Weaver v2 has no structured
+      field for those span events.
+
+  - type: splunk.rum.android.agent.install
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Agent installation work recorded by the Android agent.
+    name:
+      note: >-
+        The span is named `SplunkRum.install`, is a child of `AppStart`, and
+        reports agent installation and module initialization work.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [appstart]
+      - ref: config_settings
+        requirement_level: required
+    note: The instrumentation sets screen.name to unknown.
+
+  - type: splunk.rum.android.app.lifecycle
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Application lifecycle state transition.
+    name:
+      note: The translated span is named `device.app.lifecycle`.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [app-lifecycle]
+      - ref: android.app.state
+        requirement_level: required
+        examples: [created, foreground, background]
+        note: The instrumentation emits the application's created, foreground, or background state.
+
+  - type: splunk.rum.android.ui.lifecycle
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Activity or Fragment lifecycle transition.
+    name:
+      note: The translated span is named `app.ui.lifecycle`.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [ui]
+      - ref: element.type
+        requirement_level: required
+        examples: [Activity, Fragment]
+      - ref: element.name
+        requirement_level: required
+      - ref: element.id
+        requirement_level: required
+      - ref: lifecycle.action
+        requirement_level: required
+
+  - type: splunk.rum.android.navigation
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Automatic or manual screen navigation.
+    name:
+      note: The translated span is named `app.ui.navigation`.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [ui]
+      - ref: navigation.name
+        requirement_level: required
+      - ref: screen.name
+        requirement_level: required
+      - ref: last.screen.name
+        requirement_level:
+          conditionally_required: When a previous screen name is known.
+      - ref: nav.graph
+        requirement_level:
+          conditionally_required: For Compose navigation when a parent graph route is available.
+
+  - type: splunk.rum.android.http.client
+    kind: client
+    stability: development
+    requirement_level: recommended
+    brief: HTTP request made through the instrumented Android HTTP clients.
+    name:
+      note: The instrumentation names spans `HTTP {METHOD}`.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [http]
+      - ref: http.request.method
+        requirement_level: required
+      - ref: http.request.method_original
+        requirement_level:
+          conditionally_required: When the request method is outside the known HTTP method set.
+      - ref: http.request.body.size
+        requirement_level:
+          conditionally_required: When a non-negative request Content-Length can be parsed.
+      - ref: http.response.body.size
+        requirement_level:
+          conditionally_required: When a non-negative response Content-Length can be parsed.
+      - ref: http.response.status_code
+        requirement_level:
+          conditionally_required: When a positive HTTP response status is available.
+      - ref: http.request.resend_count
+        requirement_level:
+          conditionally_required: When the request was previously resent.
+      - ref: error.type
+        requirement_level:
+          conditionally_required: When the request fails.
+      - ref: server.address
+        requirement_level:
+          conditionally_required: When the request destination host is available.
+      - ref: server.port
+        requirement_level:
+          conditionally_required: When the effective destination port is available.
+      - ref: url.full
+        requirement_level: required
+        note: User information is redacted; query parameters are not redacted by the pinned agent.
+      - ref: network.peer.address
+        requirement_level:
+          conditionally_required: For OkHttp requests when the connected remote address is available.
+      - ref: network.peer.port
+        requirement_level:
+          conditionally_required: For OkHttp requests when the connected remote port is positive.
+      - ref: network.protocol.name
+        requirement_level:
+          conditionally_required: When an OkHttp response reports a non-standard protocol name.
+      - ref: network.protocol.version
+        requirement_level:
+          conditionally_required: When the HTTP client reports a protocol version.
+      - ref: http.request.header
+        requirement_level: opt_in
+        note: Added as a string array for each captured request header configured for collection.
+      - ref: http.response.header
+        requirement_level: opt_in
+        note: Added as a string array for each captured response header configured for collection.
+      - ref: link.traceId
+        requirement_level:
+          conditionally_required: When a valid traceparent is parsed from a Server-Timing response header.
+      - ref: link.spanId
+        requirement_level:
+          conditionally_required: When a valid traceparent is parsed from a Server-Timing response header.
+
+  - type: splunk.rum.android.network.change
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Network connectivity state change.
+    name:
+      note: The translated span is named `network.change`.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: network.status
+        requirement_level: required
+        examples: [available, lost]
+      - ref: network.connection.type
+        requirement_level: required
+        note: Uses the network-state value, including `unknown` when the transport cannot be identified.
+
+  - type: splunk.rum.android.render
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Aggregated slow-render or frozen-render detections.
+    name:
+      note: The span is named `slowRenders` or `frozenRenders`.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: count
+        requirement_level: required
+      - ref: activity.name
+        requirement_level: required
+
+  - type: splunk.rum.android.workflow
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Application-defined workflow tracked with the RUM agent.
+    name:
+      note: The span name and workflow.name are set to the application-provided workflow name.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: workflow.name
+        requirement_level: required
+      - ref: component
+        requirement_level: required
+        examples: [custom-workflow]
+
+  - type: splunk.rum.android.user.action
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: User interaction converted from an instrumentation LogRecord to a span.
+    name:
+      note: The translated span is named `action`.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [ui]
+      - ref: action.name
+        requirement_level: required
+      - ref: target.type
+        requirement_level: required
+        note: The value may be an empty string when the interaction has no view target.
+      - ref: target_xpath
+        requirement_level:
+          conditionally_required: When the interaction target can be identified by an XPath-like path.
+      - ref: target_element
+        requirement_level:
+          conditionally_required: When the interaction is targetable.
+        note: The value is an empty string when the target view has no type name.
+
+  - type: splunk.rum.android.user.frustration
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Rage-tap frustration signal converted from an instrumentation LogRecord to a span.
+    name:
+      note: The translated span is named `frustration`.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [user-interaction]
+      - ref: frustration_type
+        requirement_level: required
+        examples: [rage]
+      - ref: interaction_type
+        requirement_level: required
+        examples: [tap]
+      - ref: target_xpath
+        requirement_level: required
+
+  - type: splunk.rum.android.session.start
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Session start LogRecord translated to a span.
+    name:
+      note: The translated span is named `session.start`.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [agent]
+      - ref: session.previous_id
+        requirement_level:
+          conditionally_required: When the new session follows a previous session.
+
+  - type: splunk.rum.android.session_replay.status
+    kind: internal
+    stability: development
+    requirement_level: opt_in
+    brief: Session Replay recording-state LogRecord translated to a span.
+    name:
+      note: The translated span is named `splunk.sessionReplay.isRecording`.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [session.replay]
+      - ref: splunk.sessionReplay
+        requirement_level: required
+        examples: [splunk]
+
+  - type: splunk.rum.android.custom_tracking.event
+    kind: internal
+    stability: development
+    requirement_level: opt_in
+    brief: Application-defined custom event converted from a LogRecord to a span.
+    name:
+      note: The span name is the application-provided event name.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [custom-event]
+
+  - type: splunk.rum.android.custom_tracking.error
+    kind: internal
+    stability: development
+    requirement_level: opt_in
+    brief: Application-defined error or exception converted to a span.
+    name:
+      note: The span name is `error` or the supplied exception type.
+    note: >-
+      The Android agent encodes its legacy error marker as the string `true`.
+      The key is represented by the shared attribute definition also used by
+      platforms that emit a Boolean value. trackException records
+      exception.type, exception.message, and exception.stacktrace on a
+      timestamped span event; the attribute references below describe the
+      span attributes written by trackError.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [error]
+      - ref: error
+        requirement_level: required
+      - ref: exception.type
+        requirement_level: required
+      - ref: exception.message
+        requirement_level: required
+      - ref: exception.stacktrace
+        requirement_level:
+          conditionally_required: When the explicit trackError API receives a stack trace.
+      - ref: service.application_id
+        requirement_level:
+          conditionally_required: When Android package metadata is available.
+      - ref: service.version_code
+        requirement_level:
+          conditionally_required: When Android package metadata is available.
+      - ref: splunk.build_id
+        requirement_level:
+          conditionally_required: When mapping-file metadata contains a build identifier.
+
+  - type: splunk.rum.android.crash
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Crash report span emitted when the agent processes a pending crash report.
+    name:
+      note: The span is named `device.crash`.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [crash, error]
+        note: The first captured crash uses `crash`; concurrent follow-up crash reports may use `error`.
+      - ref: error
+        requirement_level: required
+      - ref: exception.type
+        requirement_level: required
+      - ref: exception.message
+        requirement_level:
+          conditionally_required: When crash exception message information is available.
+      - ref: exception.stacktrace
+        requirement_level: required
+      - ref: thread.id
+        requirement_level: required
+      - ref: thread.name
+        requirement_level: required
+      - ref: android.app.state
+        requirement_level:
+          conditionally_required: When the application lifecycle state is known.
+      - ref: storage.free
+        requirement_level: required
+      - ref: heap.free
+        requirement_level: required
+      - ref: battery.percent
+        requirement_level:
+          conditionally_required: When a battery reading is available.
+      - ref: service.application_id
+        requirement_level:
+          conditionally_required: When Android package metadata is available.
+      - ref: service.version_code
+        requirement_level:
+          conditionally_required: When Android package metadata is available.
+      - ref: splunk.build_id
+        requirement_level:
+          conditionally_required: When mapping-file metadata contains a build identifier.
+
+  - type: splunk.rum.android.anr
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Application not responding span emitted by the Android agent.
+    name:
+      note: The span is named `ANR`.
+    attributes:
+      - ref_group: attributes.splunk.rum.android.span.common
+      - ref: component
+        requirement_level: required
+        examples: [anr]
+      - ref: error
+        requirement_level: required
+      - ref: android.app.state
+        requirement_level: required
+      - ref: exception.stacktrace
+        requirement_level: required
+      - ref: service.application_id
+        requirement_level:
+          conditionally_required: When Android package metadata is available.
+      - ref: service.version_code
+        requirement_level:
+          conditionally_required: When Android package metadata is available.
+      - ref: splunk.build_id
+        requirement_level:
+          conditionally_required: When mapping-file metadata contains a build identifier.

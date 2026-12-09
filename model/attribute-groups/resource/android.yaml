@@ -1,0 +1,51 @@
+file_format: definition/2
+
+# Android resource attribute groups.
+attribute_groups:
+  - id: attributes.splunk.rum.android.resource.common
+    visibility: public
+    brief: Resource attributes emitted by the Splunk RUM Android agent.
+    note: >-
+      The trace and log providers share this Resource. app, app.version,
+      rum.sdk.version, and splunk.rumVersion are Splunk extensions; the
+      remaining keys are delegated to the pinned OpenTelemetry registry.
+      service.name is overwritten with `unknown_service`; app is the
+      application name used by RUM consumers.
+    stability: development
+    attributes:
+      - ref: deployment.environment.name
+        requirement_level: required
+      - ref: app
+        requirement_level: required
+      - ref: app.version
+        requirement_level: required
+      - ref: app.installation.id
+        requirement_level: required
+      - ref: rum.sdk.version
+        requirement_level: required
+      - ref: device.id
+        requirement_level: required
+      - ref: device.model.name
+        requirement_level: required
+      - ref: device.manufacturer
+        requirement_level: required
+      - ref: os.name
+        requirement_level: required
+      - ref: os.type
+        requirement_level: required
+      - ref: os.version
+        requirement_level: required
+      - ref: os.description
+        requirement_level: required
+      - ref: service.name
+        requirement_level: required
+      - ref: telemetry.sdk.name
+        requirement_level: required
+      - ref: telemetry.sdk.language
+        requirement_level: required
+      - ref: telemetry.sdk.version
+        requirement_level: required
+      - ref: process.runtime.name
+        requirement_level: required
+      - ref: splunk.rumVersion
+        requirement_level: required

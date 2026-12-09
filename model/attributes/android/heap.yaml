@@ -1,0 +1,8 @@
+file_format: definition/2
+
+# Android Splunk RUM attributes in the heap namespace.
+attributes:
+  - key: heap.free
+    type: int
+    stability: development
+    brief: JVM free heap bytes at crash time.

@@ -1,0 +1,16 @@
+file_format: definition/2
+
+# Jsweb Splunk RUM attributes in the webvitals namespace.
+attributes:
+  - key: webvitals.delta
+    type: double
+    stability: development
+    brief: "Delta reported by the web-vitals library."
+  - key: webvitals.metric_id
+    type: string
+    stability: development
+    brief: "web-vitals library metric identifier."
+  - key: webvitals.navigation_type
+    type: string
+    stability: development
+    brief: "Navigation type reported by the web-vitals library."

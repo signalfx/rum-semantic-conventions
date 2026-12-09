@@ -1,0 +1,16 @@
+file_format: definition/2
+
+# Android Splunk RUM attributes in the element namespace.
+attributes:
+  - key: element.id
+    type: string
+    stability: development
+    brief: Fully qualified Activity or Fragment class name on UI lifecycle spans.
+  - key: element.name
+    type: string
+    stability: development
+    brief: Activity or Fragment simple class name on UI lifecycle spans.
+  - key: element.type
+    type: string
+    stability: development
+    brief: Activity or Fragment category on UI lifecycle spans.

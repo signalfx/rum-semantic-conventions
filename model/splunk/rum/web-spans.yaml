@@ -1,0 +1,865 @@
+file_format: definition/2
+
+spans:
+  - type: splunk.rum.web.xhr
+    kind: client
+    stability: development
+    requirement_level: recommended
+    brief: An HTTP request made through XMLHttpRequest.
+    note: >-
+      The span can include the span events `open`, `send`, and one of
+      `loaded`, `error`, `abort`, or `timeout`. When network events are enabled
+      and timing data is available, it can also include `fetchStart`,
+      `domainLookupStart`, `domainLookupEnd`, `connectStart`,
+      `secureConnectionStart`, `connectEnd`, `requestStart`, `responseStart`,
+      and `responseEnd`.
+    name:
+      note: The instrumentation names the span `HTTP {METHOD}`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [xml-http-request]
+        note: The XMLHttpRequest instrumentation sets this value to `xml-http-request`.
+      - ref: http.method
+        requirement_level: required
+      - ref: http.url
+        requirement_level: required
+      - ref: http.status_code
+        requirement_level:
+          conditionally_required: When a positive response status code is available.
+      - ref: http.status_text
+        requirement_level:
+          conditionally_required: When the browser exposes response status text.
+      - ref: http.host
+        requirement_level:
+          conditionally_required: When the request URL can be parsed to provide a host.
+      - ref: http.scheme
+        requirement_level:
+          conditionally_required: When the request URL can be parsed to provide a scheme.
+      - ref: http.response_content_length
+        requirement_level:
+          conditionally_required: When response timing data exposes the encoded response size.
+      - ref: http.response_content_length_uncompressed
+        requirement_level:
+          conditionally_required: When response timing data exposes the decoded response size.
+      - ref: link.traceId
+        requirement_level:
+          conditionally_required: When a valid Server-Timing traceparent is exposed for the response.
+      - ref: link.spanId
+        requirement_level:
+          conditionally_required: When a valid Server-Timing traceparent is exposed for the response.
+      - ref: link.interaction.traceId
+        requirement_level:
+          conditionally_required: When separate traces are enabled and a parent span is active.
+      - ref: link.interaction.spanId
+        requirement_level:
+          conditionally_required: When separate traces are enabled and a parent span is active.
+      - ref: browser.navigation.page_span_id
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and navigation tracking associates the request with an active page span.
+      - ref: browser.navigation.pct_relevant
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and navigation tracking associates the request with an active page span.
+
+  - type: splunk.rum.web.fetch
+    kind: client
+    stability: development
+    requirement_level: recommended
+    brief: An HTTP request made through the Fetch API.
+    note: >-
+      When network events are enabled and timing data is available, the span
+      can include `fetchStart`, `domainLookupStart`, `domainLookupEnd`,
+      `connectStart`, `secureConnectionStart`, `connectEnd`, `requestStart`,
+      `responseStart`, and `responseEnd` span events.
+    name:
+      note: The instrumentation names the span `HTTP {METHOD}`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [fetch]
+        note: The Fetch instrumentation sets this value to `fetch`.
+      - ref: http.method
+        requirement_level: required
+      - ref: http.url
+        requirement_level: required
+      - ref: http.status_code
+        requirement_level:
+          conditionally_required: When a response status code is available.
+      - ref: http.status_text
+        requirement_level:
+          conditionally_required: When the browser exposes response status text.
+      - ref: http.host
+        requirement_level:
+          conditionally_required: When the request URL can be parsed to provide a host.
+      - ref: http.scheme
+        requirement_level:
+          conditionally_required: When the request URL can be parsed to provide a scheme.
+      - ref: http.response_content_length
+        requirement_level:
+          conditionally_required: When response timing data exposes the encoded response size.
+      - ref: http.response_content_length_uncompressed
+        requirement_level:
+          conditionally_required: When response timing data exposes the decoded response size.
+      - ref: link.traceId
+        requirement_level:
+          conditionally_required: When a valid Server-Timing traceparent is exposed for the response.
+      - ref: link.spanId
+        requirement_level:
+          conditionally_required: When a valid Server-Timing traceparent is exposed for the response.
+      - ref: link.interaction.traceId
+        requirement_level:
+          conditionally_required: When separate traces are enabled and a parent span is active.
+      - ref: link.interaction.spanId
+        requirement_level:
+          conditionally_required: When separate traces are enabled and a parent span is active.
+      - ref: browser.navigation.page_span_id
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and navigation tracking associates the request with an active page span.
+      - ref: browser.navigation.pct_relevant
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and navigation tracking associates the request with an active page span.
+
+  - type: splunk.rum.web.cors_preflight
+    kind: client
+    stability: development
+    requirement_level: recommended
+    brief: A CORS preflight request created while instrumenting an XHR or Fetch request.
+    note: >-
+      When network events are enabled and timing data is available, the span
+      can include `fetchStart`, `domainLookupStart`, `domainLookupEnd`,
+      `connectStart`, `secureConnectionStart`, `connectEnd`, `requestStart`,
+      `responseStart`, and `responseEnd` span events.
+    name:
+      note: The instrumentation names this span `CORS Preflight`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: http.response_content_length
+        requirement_level:
+          conditionally_required: When response timing data exposes the encoded response size.
+      - ref: http.response_content_length_uncompressed
+        requirement_level:
+          conditionally_required: When response timing data exposes the decoded response size.
+
+  - type: splunk.rum.web.document.load
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Initial browser document loading and page-load completion.
+    note: >-
+      When network timing events are enabled, the span can include
+      `fetchStart`, `unloadEventStart`, `unloadEventEnd`, `domInteractive`,
+      `domContentLoadedEventStart`, `domContentLoadedEventEnd`, `domComplete`,
+      `loadEventStart`, and `loadEventEnd`. Unless disabled by configuration,
+      available paint timings are added as `firstPaint` and
+      `firstContentfulPaint` span events.
+    name:
+      note: The instrumentation names this span `documentLoad`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [document-load]
+        note: The document-load instrumentation sets this value to `document-load`.
+      - ref: browser.navigation.operation
+        requirement_level: required
+        examples: [documentLoad]
+        note: The initial document-load span sets this value to `documentLoad`.
+      - ref: document.referrer
+        requirement_level:
+          conditionally_required: When the document has a non-empty referrer.
+      - ref: screen.xy
+        requirement_level:
+          conditionally_required: When the browser exposes window.screen.
+      - ref: browser.navigation.page_completion_time
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and page-load metrics are available.
+      - ref: browser.navigation.status
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and page-load metrics are available.
+      - ref: browser.navigation.page_completion_source
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and a completion source is available.
+      - ref: browser.navigation.loading_resource_count
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and resources remain loading at completion.
+      - ref: browser.navigation.loading_resource_urls
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and loading resource URLs are available.
+      - ref: browser.navigation.detected_resource_count
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and page-load metrics are available.
+      - ref: browser.navigation.quiet_timer_reset_count
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and page-load metrics are available.
+      - ref: browser.navigation.last_loaded_resources
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and completed resource details are available.
+      - ref: browser.navigation.longest_loaded_resource
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and a longest resource is available.
+
+  - type: splunk.rum.web.document.fetch
+    kind: client
+    stability: development
+    requirement_level: recommended
+    brief: The network request for the initial browser document.
+    note: >-
+      When network events are enabled and timing data is available, the span
+      can include `fetchStart`, `domainLookupStart`, `domainLookupEnd`,
+      `connectStart`, `secureConnectionStart`, `connectEnd`, `requestStart`,
+      `responseStart`, and `responseEnd` span events.
+    name:
+      note: The instrumentation names this span `documentFetch`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [document-load]
+        note: The document-load instrumentation sets this value to `document-load`.
+      - ref: http.url
+        requirement_level: required
+      - ref: http.method
+        requirement_level: required
+        examples: [GET]
+        note: The initial document request is always recorded with method `GET`.
+      - ref: http.status_code
+        requirement_level:
+          conditionally_required: When a positive response status code is available.
+      - ref: http.response_content_length
+        requirement_level:
+          conditionally_required: When response timing data exposes the encoded response size.
+      - ref: http.response_content_length_uncompressed
+        requirement_level:
+          conditionally_required: When response timing data exposes the decoded response size.
+      - ref: link.traceId
+        requirement_level:
+          conditionally_required: When a valid Server-Timing traceparent is exposed for the document response.
+      - ref: link.spanId
+        requirement_level:
+          conditionally_required: When a valid Server-Timing traceparent is exposed for the document response.
+      - ref: browser.navigation.page_span_id
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and navigation tracking associates the request with an active page span.
+      - ref: browser.navigation.pct_relevant
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and navigation tracking associates the request with an active page span.
+
+  - type: splunk.rum.web.resource.fetch
+    kind: client
+    stability: development
+    requirement_level: recommended
+    brief: A browser resource request observed during initial document loading.
+    note: >-
+      When network events are enabled and timing data is available, the span
+      can include `fetchStart`, `domainLookupStart`, `domainLookupEnd`,
+      `connectStart`, `secureConnectionStart`, `connectEnd`, `requestStart`,
+      `responseStart`, and `responseEnd` span events.
+    name:
+      note: The instrumentation names this span `resourceFetch`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [document-load, splunk-post-doc-load-resource]
+        note: >-
+          The document-load instrumentation sets `document-load`; the
+          post-document-load resource instrumentation sets
+          `splunk-post-doc-load-resource`.
+      - ref: http.url
+        requirement_level: required
+      - ref: http.cache.hit
+        requirement_level:
+          conditionally_required: When performance timing data is sufficient to determine whether the resource was cached.
+      - ref: http.status_code
+        requirement_level:
+          conditionally_required: When a positive response status code is available.
+      - ref: http.response_content_length
+        requirement_level:
+          conditionally_required: When response timing data exposes the encoded response size.
+      - ref: http.response_content_length_uncompressed
+        requirement_level:
+          conditionally_required: When response timing data exposes the decoded response size.
+      - ref: http.method
+        requirement_level: required
+        examples: [GET]
+        note: Resource timing entries are recorded with method `GET`.
+      - ref: browser.navigation.page_span_id
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and navigation tracking associates the request with an active page span.
+      - ref: browser.navigation.pct_relevant
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and navigation tracking associates the request with an active page span.
+
+  - type: splunk.rum.web.page.load
+    kind: internal
+    stability: development
+    requirement_level: opt_in
+    brief: Experimental page-load span covering initial navigation through the measured completion point.
+    name:
+      note: The instrumentation names this span `pageLoad`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [document-load]
+        note: The document-load instrumentation sets this value to `document-load`.
+      - ref: http.url
+        requirement_level: required
+      - ref: http.user_agent
+        requirement_level: required
+      - ref: browser.navigation.operation
+        requirement_level: required
+        examples: [documentLoad]
+        note: The initial page-load span sets this value to `documentLoad`.
+      - ref: browser.navigation.page_completion_time
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and page-load metrics are available.
+      - ref: browser.navigation.status
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and page-load metrics are available.
+      - ref: browser.navigation.page_completion_source
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and a completion source is available.
+      - ref: browser.navigation.loading_resource_count
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and resources remain loading at completion.
+      - ref: browser.navigation.loading_resource_urls
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and loading resource URLs are available.
+      - ref: browser.navigation.detected_resource_count
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and page-load metrics are available.
+      - ref: browser.navigation.quiet_timer_reset_count
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and page-load metrics are available.
+      - ref: browser.navigation.last_loaded_resources
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and completed resource details are available.
+      - ref: browser.navigation.longest_loaded_resource
+        requirement_level: opt_in
+        note: Emitted when experimental navigation attributes are enabled and a longest resource is available.
+
+  - type: splunk.rum.web.session.start
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Start of a new locally managed RUM session.
+    note: Emitted when the session manager creates a new session; externally supplied sessions do not emit this span.
+    name:
+      note: The session manager names the span `session.start`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+
+  - type: splunk.rum.web.session_replay_control
+    kind: internal
+    stability: development
+    requirement_level: opt_in
+    brief: Session Replay recording control operation.
+    note: The session recorder emits these spans when recording state changes.
+    name:
+      note: The session recorder names spans `splunk.sessionReplay.isRecording`, `splunk.sessionReplay.resume`, or `splunk.sessionReplay.stop`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: splunk.sessionReplay
+        requirement_level: required
+        examples: [splunk]
+        note: The session recorder sets this value to `splunk` on session replay control spans.
+
+  - type: splunk.rum.web.user.interaction
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: A user interaction event observed on a DOM element.
+    note: Click spans may include configured DOM data attributes and privacy-filtered target text.
+    name:
+      note: The upstream user-interaction instrumentation names the span with the DOM event type.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [user-interaction]
+        note: The user-interaction instrumentation sets this value to `user-interaction`.
+      - ref: event_type
+        requirement_level: required
+      - ref: http.url
+        requirement_level: required
+      - ref: target_element
+        requirement_level: required
+      - ref: target_interactive
+        requirement_level: required
+      - ref: target_xpath
+        requirement_level: required
+      - ref: target_text
+        requirement_level:
+          conditionally_required: For click interactions when a click span is recorded.
+      - ref: element.dataset
+        requirement_level: opt_in
+        note: Captured only when data-attribute capture is configured and matching values exist on a click target.
+
+  - type: splunk.rum.web.route_change
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: A client-side route change and its measured page completion.
+    name:
+      note: The instrumentation names the span `routeChange`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [user-interaction]
+        note: The routing instrumentation sets this value to `user-interaction`.
+      - ref: browser.navigation.operation
+        requirement_level: required
+        examples: [routeChange]
+        note: Route-change spans set this value to `routeChange`.
+      - ref: prev.href
+        requirement_level: required
+      - ref: browser.navigation.page_completion_time
+        requirement_level:
+          conditionally_required: When navigation metrics are enabled for route changes.
+      - ref: browser.navigation.status
+        requirement_level:
+          conditionally_required: When navigation metrics are enabled for route changes.
+      - ref: browser.navigation.page_completion_source
+        requirement_level:
+          conditionally_required: When navigation metrics are enabled and a completion source is available.
+      - ref: browser.navigation.loading_resource_count
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and resources remain loading at completion.
+      - ref: browser.navigation.loading_resource_urls
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and loading resource URLs are available.
+      - ref: browser.navigation.detected_resource_count
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and navigation metrics are available.
+      - ref: browser.navigation.quiet_timer_reset_count
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and navigation metrics are available.
+      - ref: browser.navigation.last_loaded_resources
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and completed resource details are available.
+      - ref: browser.navigation.longest_loaded_resource
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and a longest resource is available.
+
+  - type: splunk.rum.web.frustration
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: A detected user frustration signal.
+    note: The span links to the originating interaction and, for error clicks, the associated error span.
+    name:
+      note: The instrumentation names the span `frustration`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [user-interaction]
+        note: Frustration detectors set this value to `user-interaction`.
+      - ref: frustration_type
+        requirement_level: required
+        examples: [dead, error, rage, thrash]
+        note: >-
+          Identifies the detected signal: `dead`, `error`, `rage`, or `thrash`.
+      - ref: interaction_type
+        requirement_level: required
+        examples: [click, cursor]
+        note: Frustration detectors use `click` for click-based signals and `cursor` for cursor-thrashing signals.
+      - ref: target_xpath
+        requirement_level:
+          conditionally_required: When a click target is available for a dead-click, error-click, or rage-click signal.
+      - ref: target_text
+        requirement_level:
+          conditionally_required: When text or a tag fallback is available for a click target.
+      - ref: element.dataset
+        requirement_level: opt_in
+        note: >-
+          Captured on rage-click frustration spans when data-attribute capture
+          is configured and matching values exist. Dead-click and error-click
+          copy loops currently look for `data.*` keys, while captured keys use
+          the `element.dataset.*` prefix, so those loops do not copy these values.
+      - ref: click.span_id
+        requirement_level:
+          conditionally_required: For dead-click and error-click frustration signals.
+      - ref: error.span_id
+        requirement_level:
+          conditionally_required: For error-click frustration signals.
+      - ref: error.source
+        requirement_level:
+          conditionally_required: For error-click frustration signals when the error span is available.
+      - ref: error.message
+        requirement_level:
+          conditionally_required: For error-click frustration signals when the associated error has a message.
+      - ref: error.object
+        requirement_level:
+          conditionally_required: For error-click frustration signals when the associated error has an object type.
+      - ref: thrashing_score
+        requirement_level:
+          conditionally_required: For cursor-thrashing frustration signals.
+
+  - type: splunk.rum.web.error
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: A JavaScript error, rejected promise, console error, or resource-load failure.
+    name:
+      note: The instrumentation names the span for its reporting source, such as `onerror`, `unhandledrejection`, or `eventListener.error`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [error]
+        note: The error instrumentation sets this value to `error`.
+      - ref: error
+        requirement_level:
+          conditionally_required: For Error objects and string errors; not set for resource-load failures.
+      - ref: error.object
+        requirement_level:
+          conditionally_required: When an Error object or string error is reported.
+        examples: [String]
+        note: The instrumentation records `String` for string errors; Error objects use their error type.
+      - ref: error.message
+        requirement_level:
+          conditionally_required: When the reported error has a message; resource-load errors have one when their target is an Element.
+      - ref: error.stack
+        requirement_level:
+          conditionally_required: When a useful JavaScript stack is available.
+      - ref: error.source_map_ids
+        requirement_level:
+          conditionally_required: When source-map IDs can be derived from the error stack.
+      - ref: error.type
+        requirement_level:
+          conditionally_required: For browser resource-load ErrorEvents.
+      - ref: target_xpath
+        requirement_level:
+          conditionally_required: For resource-load failures when an event target exists.
+      - ref: target_element
+        requirement_level:
+          conditionally_required: For resource-load failures when the event target is an Element.
+      - ref: target_src
+        requirement_level:
+          conditionally_required: For resource-load failures when the target Element has a source URL.
+
+  - type: splunk.rum.web.connectivity
+    kind: internal
+    stability: development
+    requirement_level: opt_in
+    brief: A transition between offline and online browser connectivity.
+    name:
+      note: The instrumentation names the span `connectivity`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: online
+        requirement_level: required
+
+  - type: splunk.rum.web.visibility
+    kind: internal
+    stability: development
+    requirement_level: opt_in
+    brief: A browser document visibility transition.
+    name:
+      note: The instrumentation names the span `visibility`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: hidden
+        requirement_level: required
+
+  - type: splunk.rum.web.blocking_element
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: Time spent waiting for a configured blocking page element to complete.
+    name:
+      note: The instrumentation names the span `blockingElement`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [splunk-blocking-element]
+        note: The blocking-element instrumentation sets this value to `splunk-blocking-element`.
+      - ref: browser.element.id
+        requirement_level: required
+      - ref: browser.element.class
+        requirement_level: required
+      - ref: browser.element.tag
+        requirement_level: required
+      - ref: browser.element.xpath
+        requirement_level: required
+      - ref: browser.element.selector
+        requirement_level: required
+      - ref: browser.element.completion
+        requirement_level: required
+
+  - type: splunk.rum.web.longtask
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: A browser main-thread long task.
+    note: The browser must support PerformanceObserver entries of type `longtask`.
+    name:
+      note: The instrumentation names the span `longtask`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [splunk-longtask]
+        note: The long-task instrumentation sets this value to `splunk-longtask`.
+      - ref: longtask.name
+        requirement_level: required
+      - ref: longtask.entry_type
+        requirement_level: required
+        examples: [longtask]
+        note: The instrumentation observes and records Performance entries of type `longtask`.
+      - ref: longtask.duration
+        requirement_level: required
+      - ref: longtask.attribution.name
+        requirement_level:
+          conditionally_required: When the browser provides long-task attribution entries.
+      - ref: longtask.attribution.entry_type
+        requirement_level:
+          conditionally_required: When the browser provides long-task attribution entries.
+      - ref: longtask.attribution.start_time
+        requirement_level:
+          conditionally_required: When the browser provides long-task attribution entries.
+      - ref: longtask.attribution.duration
+        requirement_level:
+          conditionally_required: When the browser provides long-task attribution entries.
+      - ref: longtask.attribution.container_type
+        requirement_level:
+          conditionally_required: When the browser provides long-task attribution entries.
+      - ref: longtask.attribution.container_src
+        requirement_level:
+          conditionally_required: When the browser provides long-task attribution entries.
+      - ref: longtask.attribution.container_id
+        requirement_level:
+          conditionally_required: When the browser provides long-task attribution entries.
+      - ref: longtask.attribution.container_name
+        requirement_level:
+          conditionally_required: When the browser provides long-task attribution entries.
+      - ref: browser.navigation.page_span_id
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and the task is associated with an active page span.
+      - ref: browser.navigation.pct_relevant
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and the task is associated with an active page span.
+
+  - type: splunk.rum.web.long_animation_frame
+    kind: internal
+    stability: development
+    requirement_level: opt_in
+    brief: A browser long-animation-frame performance entry.
+    note: The browser must support PerformanceObserver entries of type `long-animation-frame`.
+    name:
+      note: The instrumentation names the span `long-animation-frame`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [splunk-loaf]
+        note: The long-animation-frame instrumentation sets this value to `splunk-loaf`.
+      - ref: loaf.name
+        requirement_level: required
+      - ref: loaf.entry_type
+        requirement_level: required
+        examples: [long-animation-frame]
+        note: The instrumentation observes and records Performance entries of type `long-animation-frame`.
+      - ref: loaf.duration
+        requirement_level: required
+      - ref: loaf.blocking_duration
+        requirement_level:
+          conditionally_required: When the browser exposes the value.
+      - ref: loaf.paint_time
+        requirement_level:
+          conditionally_required: When the browser exposes the value.
+      - ref: loaf.presentation_time
+        requirement_level:
+          conditionally_required: When the browser exposes the value.
+      - ref: loaf.render_start
+        requirement_level:
+          conditionally_required: When the browser exposes the value.
+      - ref: loaf.style_and_layout_start
+        requirement_level:
+          conditionally_required: When the browser exposes the value.
+      - ref: loaf.first_ui_event_timestamp
+        requirement_level:
+          conditionally_required: When the browser exposes the value.
+      - ref: loaf.entry_start_time
+        requirement_level: required
+      - ref: loaf.script_count
+        requirement_level: required
+      - ref: loaf.script
+        requirement_level:
+          conditionally_required: When the entry includes script attribution details.
+      - ref: browser.navigation.page_span_id
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and the frame is associated with an active page span.
+      - ref: browser.navigation.pct_relevant
+        requirement_level:
+          conditionally_required: When experimental navigation attributes are enabled and the frame is associated with an active page span.
+
+  - type: splunk.rum.web.webvitals
+    kind: internal
+    stability: development
+    requirement_level: recommended
+    brief: A Web Vitals measurement and optional attribution details.
+    name:
+      note: The instrumentation names the span `webvitals`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref_group: attributes.splunk.rum.web.webvitals
+
+  - type: splunk.rum.web.websocket.connect
+    kind: client
+    stability: development
+    requirement_level: opt_in
+    brief: Establishment of a browser WebSocket connection.
+    note: A failed connection attempt can include error details.
+    name:
+      note: The instrumentation names the span `connect`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [websocket]
+        note: The WebSocket instrumentation sets this value to `websocket`.
+      - ref: http.url
+        requirement_level: required
+      - ref: protocols
+        requirement_level:
+          conditionally_required: When WebSocket subprotocols are provided.
+      - ref: error
+        requirement_level:
+          conditionally_required: When the connection attempt fails.
+      - ref: error.message
+        requirement_level:
+          conditionally_required: When the connection attempt fails and an error message is available.
+      - ref: error.object
+        requirement_level:
+          conditionally_required: When the connection attempt fails and an error type is available.
+
+  - type: splunk.rum.web.websocket.send
+    kind: producer
+    stability: development
+    requirement_level: opt_in
+    brief: Sending a message over a browser WebSocket connection.
+    note: A failed send can include error details.
+    name:
+      note: The instrumentation names the span `send`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [websocket]
+        note: The WebSocket instrumentation sets this value to `websocket`.
+      - ref: http.url
+        requirement_level: required
+      - ref: protocol
+        requirement_level: required
+      - ref: http.request_content_length
+        requirement_level:
+          conditionally_required: When the message payload has a measurable size.
+      - ref: error
+        requirement_level:
+          conditionally_required: When sending the message fails.
+      - ref: error.message
+        requirement_level:
+          conditionally_required: When sending fails and an error message is available.
+      - ref: error.object
+        requirement_level:
+          conditionally_required: When sending fails and an error type is available.
+
+  - type: splunk.rum.web.websocket.receive
+    kind: consumer
+    stability: development
+    requirement_level: opt_in
+    brief: Receiving a message over a browser WebSocket connection.
+    name:
+      note: The instrumentation names the span `onmessage`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [websocket]
+        note: The WebSocket instrumentation sets this value to `websocket`.
+      - ref: http.url
+        requirement_level: required
+      - ref: protocol
+        requirement_level: required
+      - ref: http.response_content_length
+        requirement_level:
+          conditionally_required: When the message payload has a measurable size.
+
+  - type: splunk.rum.web.websocket.error
+    kind: client
+    stability: development
+    requirement_level: opt_in
+    brief: A WebSocket error occurring after the connection was established.
+    name:
+      note: The instrumentation names the span `error`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: component
+        requirement_level: required
+        examples: [websocket]
+        note: The WebSocket instrumentation sets this value to `websocket`.
+      - ref: http.url
+        requirement_level: required
+      - ref: protocol
+        requirement_level: required
+
+  - type: splunk.rum.web.socketio.send
+    kind: producer
+    stability: development
+    requirement_level: opt_in
+    brief: Sending a Socket.IO event.
+    note: Exceptions thrown while sending are recorded as span events using OpenTelemetry exception attributes.
+    name:
+      note: The instrumentation names the span `{event name} send`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: messaging.system
+        requirement_level: required
+        examples: [socket.io]
+        note: The Socket.IO instrumentation sets this value to `socket.io`.
+      - ref: messaging.destination
+        requirement_level: required
+      - ref: messaging.destination_kind
+        requirement_level: required
+        examples: [topic]
+        note: Socket.IO namespaces are represented as messaging topics.
+      - ref: messaging.socket.io.event_name
+        requirement_level: required
+      - ref: messaging.socket.io.namespace
+        requirement_level: required
+
+  - type: splunk.rum.web.socketio.receive
+    kind: consumer
+    stability: development
+    requirement_level: opt_in
+    brief: Receiving a Socket.IO event.
+    note: Exceptions thrown by the event listener are recorded as span events using OpenTelemetry exception attributes.
+    name:
+      note: The instrumentation names the span `{event name} receive`.
+    attributes:
+      - ref_group: attributes.splunk.rum.web.span.common
+      - ref: messaging.system
+        requirement_level: required
+        examples: [socket.io]
+        note: The Socket.IO instrumentation sets this value to `socket.io`.
+      - ref: messaging.destination
+        requirement_level: required
+      - ref: messaging.destination_kind
+        requirement_level: required
+        examples: [topic]
+        note: Socket.IO namespaces are represented as messaging topics.
+      - ref: messaging.operation
+        requirement_level: required
+        examples: [receive]
+        note: The receive span uses the OpenTelemetry `MessagingOperationValues.RECEIVE` value, `receive`.
+      - ref: messaging.socket.io.event_name
+        requirement_level: required
+      - ref: messaging.socket.io.namespace
+        requirement_level: required
