@@ -10,7 +10,13 @@ File.foreach(File.join(root, 'versions.env')) do |line|
   pins[key] = value
 end
 
-required = %w[MODEL_SCHEMA_VERSION OTEL_SEMCONV_VERSION OTEL_SEMCONV_COMMIT]
+required = %w[
+  MODEL_SCHEMA_VERSION
+  OTEL_SEMCONV_VERSION
+  OTEL_SEMCONV_COMMIT
+  OTEL_CLIENT_SIDE_SEMCONV_VERSION
+  OTEL_CLIENT_SIDE_SEMCONV_COMMIT
+]
 missing = required.reject { |key| pins[key] && !pins[key].empty? }
 abort "Missing version pins: #{missing.join(', ')}" unless missing.empty?
 
@@ -21,6 +27,8 @@ manifest = <<~YAML
   description: Semantic conventions for Splunk RUM agents.
   schema_url: https://splunk.com/schemas/rum/#{pins.fetch('MODEL_SCHEMA_VERSION')}
   dependencies:
+    - schema_url: https://opentelemetry.io/schemas/client-side-dev/#{pins.fetch('OTEL_CLIENT_SIDE_SEMCONV_VERSION')}
+      registry_path: https://github.com/open-telemetry/semantic-conventions-client-side@#{pins.fetch('OTEL_CLIENT_SIDE_SEMCONV_COMMIT')}[model]
     - schema_url: https://opentelemetry.io/schemas/#{pins.fetch('OTEL_SEMCONV_VERSION')}
       registry_path: https://github.com/open-telemetry/semantic-conventions@#{pins.fetch('OTEL_SEMCONV_COMMIT')}[model]
 YAML

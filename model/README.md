@@ -114,7 +114,10 @@ notes because Weaver v2 has no structured span-event field.
 
 Update source/tool pins in the repository-root `versions.env`, then run
 `make validate-model` to render the manifest and validate every YAML file under
-`model/` with the pinned Weaver version. Regenerate the reference docs and
-language-specific Splunk attribute-key modules with `make generate-docs` and
-`make generate-constants` after changing the model. Source repository and
-commit pins are maintained in the root `versions.env` file.
+`model/` with the pinned Weaver version. The manifest depends directly on both
+the OpenTelemetry client-side registry and the core semantic-conventions
+registry; update both pins when changing either upstream source. Regenerate the
+reference docs and language-specific Splunk attribute-key modules with
+`make generate-docs` and `make generate-constants` after changing the model.
+Source repository and commit pins are maintained in the root `versions.env`
+file.

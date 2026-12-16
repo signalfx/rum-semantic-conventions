@@ -4,5 +4,7 @@ name: splunk-rum
 description: Semantic conventions for Splunk RUM agents.
 schema_url: https://splunk.com/schemas/rum/0.1.0
 dependencies:
-  - schema_url: https://opentelemetry.io/schemas/1.39.0
-    registry_path: https://github.com/open-telemetry/semantic-conventions@6d05e92070f0a5c9a5bbcd396d2ebe2103377f8c[model]
+  - schema_url: https://opentelemetry.io/schemas/client-side-dev/0.2.0-dev
+    registry_path: https://github.com/open-telemetry/semantic-conventions-client-side@83fe01b4dcf0b1ff0d213b87b4b80e51bcb4a339[model]
+  - schema_url: https://opentelemetry.io/schemas/1.46.0
+    registry_path: https://github.com/open-telemetry/semantic-conventions@e89c49e8010fc5e370b25dbd0b0e038b0bab21e2[model]

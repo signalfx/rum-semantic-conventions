@@ -23,8 +23,8 @@ each team should implement or organize its work.
 - `generated/constants/` contains language-specific source modules for local
   Splunk-owned attribute keys.
 - `versions.env` is the single version lock for Weaver, its documentation
-  templates, the upstream registry, and the modeled agent sources and delegated
-  instrumentation dependencies.
+  templates, both upstream semantic-convention registries, and the modeled
+  agent sources and delegated instrumentation dependencies.
 
 ## Getting started
 
